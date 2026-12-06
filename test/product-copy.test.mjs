@@ -6,7 +6,7 @@ const js=readFileSync(new URL('../public/landing.js',import.meta.url),'utf8');
 test('hero explains two products and Business bundle immediately',()=>{
  assert.match(html,/Voice<\/strong> answers your customers/);
  assert.match(html,/Advisor<\/strong> helps you understand sales/);
- assert.match(html,/Business<\/strong> gives you both in one plan/);
+ assert.match(html,/Business<\/strong> combines both tools/);
 });
 test('product selector communicates audience and bundle',()=>{
  assert.match(html,/FOR CUSTOMERS<\/small><strong>AI Receptionist/);
