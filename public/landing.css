@@ -155,3 +155,8 @@
 .phone-controls{flex-shrink:0;margin-top:18px}
 @media(max-width:860px){.advisor-showcase{min-height:730px}}
 @media(max-width:600px){.advisor-showcase{min-height:714px;padding:22px 12px}.advisor-floating-label{font-size:10px;max-width:calc(100% - 10px);padding:10px 12px;margin-bottom:18px}.step-card .step-visual:has(.business-preview){height:222px}.business-preview-source strong{font-size:13px}}
+
+.nav-actions .text-link{font-weight:750;letter-spacing:-.01em}
+.plan-auth-link{display:inline-flex;margin-top:15px;align-items:center;justify-content:space-between;gap:7px;background:#ff5a14;color:#fff;border-radius:11px;padding:12px 15px;font-size:12px;font-weight:800;text-decoration:none;transition:background .2s}
+.plan-auth-link:hover{background:#e84b09;color:#fff}
+@media(max-width:760px){.nav-actions .text-link{display:none}}

@@ -2,3 +2,5 @@
 store.json
 store.json.tmp
 node_modules/
+
+data/

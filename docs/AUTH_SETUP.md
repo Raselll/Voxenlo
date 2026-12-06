@@ -1,0 +1,68 @@
+# Voxenlo authentication setup (Supabase + Google Places)
+
+Voxenlo uses **Supabase Auth**, the same identity provider used by MecaTrex/BandWhip. It is **not Firebase**. The business-address lookup uses **Google Places API (New)**, also matching BandWhip. Google Places is not Google Sign-In.
+
+> Important: use a **separate Supabase project** for Voxenlo. Never reuse BandWhip's production database, service-role key, or account records.
+
+## 1. Create a dedicated Supabase project
+
+1. Open https://supabase.com/dashboard and create a project named **Voxenlo**.
+2. Go to Project Settings → API Keys (or Connect) and copy the **Project URL** and **publishable key** (starts with `sb_publishable_`). These keys identify the project; the service-role or secret key must never be used in the browser or committed.
+3. In Authentication → Providers, ensure Email authentication is enabled. Leave confirmation-email protection enabled for production.
+4. In Authentication → URL Configuration, set **Site URL** to `http://127.0.0.1:3000` during local development, and add `http://127.0.0.1:3000/login` and `http://127.0.0.1:3000/reset-password` to allowed redirect URLs. Add corresponding HTTPS URLs for your production domain later.
+5. Configure reliable SMTP/email templates before inviting real customers. BandWhip uses Brevo SMTP; you can use Brevo or another supported email provider in your **new** Supabase project.
+
+## 2. Configure Voxenlo locally (Mac)
+
+Inside the **Voxenlo** project folder:
+
+```bash
+cp .env.example .env
+openssl rand -hex 32
+```
+
+Copy the generated random string into `AUTH_SESSION_SECRET` in `.env`:
+
+```dotenv
+SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_YOUR_VALUE
+AUTH_SESSION_SECRET=PASTE_YOUR_64_HEX_CHARACTERS
+SITE_URL=http://127.0.0.1:3000
+```
+
+Never commit `.env` or share a service-role key. The server encrypts Supabase session tokens in HttpOnly, SameSite cookies. Set `SITE_URL` to your real **HTTPS** origin before deploying publicly.
+
+## 3. Enable Google Places addresses (optional)
+
+BandWhip uses Google Places API **(New)** for address autocomplete/details, not Google OAuth for login.
+
+1. In your Google Cloud project, enable Places API (New) and attach a billing account.
+2. Use a **server-side API key** restricted to the Places API (New). A key already used by BandWhip may have restrictions that prevent it working for Voxenlo; a distinct key is safer. Do not put it in frontend JS.
+3. Add to `.env`:
+
+```dotenv
+GOOGLE_MAPS_API_KEY=YOUR_SERVER_SIDE_GOOGLE_PLACES_KEY
+```
+
+Signup continues to work **without** the key; addresses can be entered manually. Google Places may incur usage-based costs.
+
+## 4. Start and verify
+
+```bash
+npm test
+npm start
+```
+
+Open `http://127.0.0.1:3000/signup`, sign up, confirm email if required, and log in at `/login`. Authenticated users go to `/app`. Password recovery is at `/forgot-password`.
+
+`/api/auth/config` reports whether Supabase and Google Places are configured, without exposing private keys.
+
+## Security / current boundaries
+
+- Supabase manages **email/password authentication and user sessions**, not the current workspace data. Each logged-in user's workspace data currently lives in a separate private local JSON file under `data/users/` (ignored by Git). **This is a pilot/development storage solution**, not production-grade multi-tenant database storage.
+- No Supabase DB tables are created or changed by these files. Before a commercial launch, move account data, settings, orders, and connections to Supabase tables with RLS, backups, and audit logs.
+- The existing shared Square server token is **disabled for authenticated multi-user accounts**. Each merchant will need their own approved Square OAuth connection before POS data can be imported safely.
+- No actual telephone reception, Google Sign-In, paid subscriptions, calendar integration, team invitations, or billing are enabled by this auth change.
+- When Supabase env variables are absent, local development mode stays available only for testing. Configure Supabase before exposing the application to customers.
+
+References: https://supabase.com/docs/guides/auth/passwords and https://supabase.com/docs/guides/auth/redirect-urls

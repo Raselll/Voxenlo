@@ -3,3 +3,8 @@
 .workspace-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#101820;font-size:21px;letter-spacing:-.055em}
 .workspace-brand img{width:42px;height:42px;border:0;border-radius:0;object-fit:contain}
 .workspace-brand strong{font-weight:850}
+
+.workspace-account{display:flex;flex-direction:column;align-items:flex-start;gap:9px;letter-spacing:normal;overflow-wrap:anywhere}
+.workspace-account #account-email{font-size:11px;color:#667085;line-height:1.45}
+.workspace-account #logout-button{background:#f5f6f8;border:1px solid #d0d5dd;color:#101828;padding:9px 12px;font-size:12px;border-radius:9px}
+.workspace-account #logout-button:hover{background:#fff0e8;border-color:#ffbf9f;color:#d94e12}
