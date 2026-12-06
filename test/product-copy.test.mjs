@@ -14,7 +14,7 @@ test('product selector communicates audience and bundle',()=>{
  assert.match(html,/ALL-IN-ONE PLAN<\/small><strong>Voice \+ Advisor/);
 });
 test('plans and product pages do not pretend Business is third AI',()=>{
- assert.match(html,/TWO PRODUCTS\. THREE PLANS/);
+ assert.match(html,/TWO AI PRODUCTS\. FOUR SUBSCRIPTION PLANS/);
  assert.match(html,/Business is not a third AI/);
  assert.match(html,/Planned later: insights combining/);
  assert.match(js,/BUSINESS = VOICE \+ ADVISOR/);

@@ -96,3 +96,38 @@
 .start-option-arrow{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:21px;color:#ff5a14}
 @media(max-width:860px){.start{grid-template-columns:1fr;gap:20px}}
 @media(max-width:600px){.start{padding:25px}.start-options{gap:9px}.start-option{padding:14px 36px 14px 14px}.start-option strong{font-size:17px}}
+
+/* Business Plus · monthly managed review */
+.plan-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.plan-card{padding:22px;min-width:0;min-height:360px}
+.plan-card h3{font-size:26px;line-height:1.15}
+.plan-card>strong{line-height:1.4}
+.plan-card p{line-height:1.65;font-size:12px}
+.plan-price{display:flex;align-items:baseline;gap:7px;margin:13px 0 2px;flex-wrap:wrap}
+.plan-price-amount{font-size:35px;line-height:1.1;letter-spacing:-.05em;font-weight:880;color:#151b22}
+.plan-price-unit{font-size:10px;color:#606b75;font-weight:750}
+.plan-managed{border:1.5px solid #ff8a50;background:#fff7f2;box-shadow:0 16px 35px #ff5a140d}
+.plan-managed .plan-bundle-tag{margin-top:14px;white-space:normal;line-height:1.45}
+.plan-managed .plan-price-amount{color:#df4e12}
+.plan-review-benefits{display:flex;flex-direction:column;gap:5px;margin:0 0 17px;font-size:10px;color:#52606a}
+.plan-review-benefits span:before{content:"✓";font-weight:850;color:#ee5b21;margin-right:7px}
+.business-roadmap-note{font-size:12px!important;color:#a5b0ba!important;margin:4px 0 20px}
+.monthly-review{background:#fff}
+.monthly-review-inner{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:70px}
+.monthly-review-copy h2{font-size:clamp(37px,4vw,57px);line-height:1.08;margin:21px 0;letter-spacing:-.06em}
+.monthly-review-copy h2 span{color:var(--orange)}
+.monthly-review-copy p{font-size:15px;line-height:1.8;max-width:480px}
+.review-agenda{background:#f8f7f5;border:1px solid #eeebe7;border-radius:21px;padding:27px 29px}
+.review-agenda-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.review-agenda-header span{font-size:11px;font-weight:850;letter-spacing:.12em;color:#de5217}
+.review-agenda-header strong{font-size:11px;font-weight:750;color:#515c66}
+.agenda-item{display:flex;align-items:flex-start;gap:15px;padding:13px 0;border-top:1px solid #e8e4e0}
+.agenda-item>span{font-size:11px;color:#ef5d21;font-weight:850;letter-spacing:.04em}
+.agenda-item div{min-width:0;flex:1}
+.agenda-item strong{font-size:14px;line-height:1.35;letter-spacing:-.02em}
+.agenda-item p{font-size:12px;line-height:1.6;margin:4px 0 0}
+.agenda-item small{color:#75808a;font-size:11px;white-space:nowrap}
+.review-disclaimer{font-size:11px;line-height:1.6;margin:16px 0 0;color:#737c86}
+@media(max-width:1100px){.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.monthly-review-inner{gap:35px}}
+@media(max-width:860px){.monthly-review-inner{grid-template-columns:1fr}}
+@media(max-width:600px){.plan-grid{grid-template-columns:1fr}.plan-card{min-height:0}.monthly-review-copy h2{font-size:39px}.review-agenda{padding:20px 18px}.agenda-item{gap:10px}}
