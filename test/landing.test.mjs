@@ -6,9 +6,9 @@ const css=readFileSync(new URL('../public/landing.css', import.meta.url),'utf8')
 const js=readFileSync(new URL('../public/landing.js', import.meta.url),'utf8');
 const server=readFileSync(new URL('../server.mjs', import.meta.url),'utf8');
 test('distinct favicon preserves branded wordmark in header',()=>{
- assert.match(html,/brand-mark\\.png/);
- assert.match(html,/class="brand"[^>]*>[\s\S]*?<img src="\/logo\.png"/);
- assert.match(server,/brand-mark\\.png/);
+ assert.match(html,/brand-mark\.png/);
+ assert.match(html,/class="brand"[^>]*>[\s\S]*?<img src="\/brand-mark\.png"/);
+ assert.match(server,/brand-mark\.png/);
 });
 test('Advisor includes owner and assistant messages',()=>{
  assert.match(html,/step-chat-row owner/);
