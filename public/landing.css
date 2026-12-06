@@ -5,3 +5,47 @@
 @media(max-width:860px){.nav-links,.nav-actions{display:none}.menu-toggle{display:grid;place-items:center;width:40px;height:40px;border:1px solid #ececec;border-radius:10px;background:white}.mobile-menu:not([hidden]){display:flex;flex-direction:column;padding:17px 24px 23px;gap:16px;border-top:1px solid #eee}.mobile-menu a{font-weight:750;font-size:14px}.hero-inner{grid-template-columns:1fr;padding-bottom:115px}.hero-copy{max-width:670px}.hero h1{font-size:clamp(44px,8vw,70px)}.hero-device-wrap{max-width:590px;width:100%;margin:auto}.hero-selector{display:grid;grid-template-columns:1fr 1fr;min-height:0}.selector-label{grid-column:1/-1;padding:13px 18px}.selector-item{padding:12px 14px}.selector-item:last-child{grid-column:1/-1}.how{padding-top:180px}.steps-grid,.plan-grid{grid-template-columns:1fr}.step-card{max-width:580px;width:100%;margin:auto}.split-layout,.business-layout,.start{grid-template-columns:1fr}.advisor-showcase{min-height:640px}.dashboard-app{grid-template-columns:100px minmax(0,1fr)}.dashboard-sidebar>span{font-size:0}.dashboard-sidebar .ic{width:19px;height:19px}.dash-mini-brand img{width:85px}.dashboard-lower{grid-template-columns:1fr}.footer-grid{grid-template-columns:2fr 1fr 1fr}.footer-links:last-child{grid-column:2/-1;display:flex;flex-direction:row;flex-wrap:wrap}.metric-row strong{font-size:19px}}
 @media(max-width:600px){.shell{width:min(100% - 34px,1170px)}.section{padding-block:72px}.hero-inner{padding-top:60px;padding-bottom:112px}.hero h1{font-size:clamp(40px,10.8vw,55px)}.hero-copy>p{font-size:15px}.hero-proof{gap:8px}.hero-actions{gap:16px}.hero-window{transform:none}.hero-preview{padding:15px 16px;min-height:300px}.hero-selector{bottom:-55px}.selector-item .selector-icon{height:32px;width:32px}.selector-item strong{font-size:12px}.selector-arrow{display:none}.how{padding-top:135px}.centered-title{margin-bottom:32px}.centered-title h2{font-size:39px}.feature-copy h2{font-size:44px}.voice-showcase{padding:13px}.voice-panel{padding:16px}.voice-panel-tag{line-height:1.5}.advisor-showcase{min-height:625px}.advisor-floating-label{font-size:9px;right:7px;top:10px}.dashboard-perspective{min-height:450px;overflow:auto;padding-top:5px}.dashboard-window{min-width:720px;transform:none!important}.dashboard-note{font-size:10px}.business-layout{gap:35px}.start{padding:24px;margin-bottom:70px}.start-form{padding:16px}.footer-grid{grid-template-columns:1fr 1fr;gap:27px}.footer-about{grid-column:1/-1}.footer-links:last-child{grid-column:1/-1;display:grid}.footer-ghost{font-size:clamp(102px,23vw,200px);margin:45px 0 10px}.footer-bottom{flex-wrap:wrap}.hero-window-tabs button{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js-enabled .reveal:not(.in-view){opacity:1;transform:none}.dashboard-window{transform:none!important}.iphone{transform:none!important}}
+
+
+/* V7: accessible chat layout and visual fixes */
+.hero-side-note{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:10px;min-width:187px;max-width:235px;padding:13px 15px}
+.hero-side-note>.ic{float:none;margin:0;width:19px;height:19px}
+.hero-side-note .hero-note-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hero-side-note .hero-note-copy strong{font-size:12px;line-height:1.35;margin:0;white-space:nowrap}
+.hero-side-note .hero-note-copy small{display:block;font-size:10px;line-height:1.35;color:#68717b;white-space:nowrap}
+.hero-side-note-a{left:-24px;bottom:-17px}
+.hero-side-note-b{right:-24px;top:-27px}
+.step-visual:has(.step-chat){padding:16px 13px;gap:9px}
+.step-chat{display:grid;gap:8px;width:100%;max-width:305px}
+.step-chat-row{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.step-chat-row.owner{align-items:flex-end}
+.step-chat-label{color:#8a8f98;font-size:8px;font-weight:850;letter-spacing:.08em}
+.step-chat-bubble{display:block;max-width:90%;background:#fff;border:1px solid #e7e8eb;border-radius:12px 12px 12px 4px;font-size:10px;line-height:1.36;padding:9px 11px;box-shadow:0 3px 10px #00000005}
+.step-chat-row.owner .step-chat-bubble{background:#fff0e7;border-color:#ffd9c6;border-radius:12px 12px 4px 12px}
+.advisor-conversation{display:flex;flex-direction:column;gap:6px;padding:3px 0}
+.advisor-chat-label{font-size:9px;letter-spacing:.1em;font-weight:850;color:#87909a}
+.advisor-chat-label.owner-label{align-self:flex-end}
+.advisor-chat-bubble{border-radius:12px;padding:12px 14px;max-width:90%;font-size:12px;line-height:1.48}
+.advisor-chat-bubble.owner{align-self:flex-end;background:#fff0e8;border:1px solid #ffd3bb;border-bottom-right-radius:4px}
+.advisor-chat-bubble.ai{align-self:flex-start;background:#f5f6f7;border:1px solid #ebedf0;border-bottom-left-radius:4px}
+.iphone-chat-mode .lock-symbol,.iphone-chat-mode .lock-time,.iphone-chat-mode .lock-date{display:none}
+.iphone-chat-mode .iphone-notifications{top:67px;left:9px;right:9px;gap:0}
+.iphone-chat-mode .iphone-bezel{background:linear-gradient(180deg,#eceff2,#fff)}
+.iphone-chat-header{display:flex;gap:9px;align-items:center;background:#ffffffd9;padding:12px 11px 13px;border-radius:13px;margin-bottom:15px;color:#19212c}
+.iphone-chat-header .chat-avatar{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#ff5a14;color:white;font-weight:850;font-size:19px}
+.iphone-chat-header strong,.iphone-chat-header small{display:block}
+.iphone-chat-header strong{font-size:12px}
+.iphone-chat-header small{font-size:9px;color:#707784}
+.iphone-chat-thread{display:flex;flex-direction:column;gap:11px}
+.phone-chat-bubble{max-width:91%;font-size:10px;line-height:1.5;padding:10px 11px;box-shadow:0 3px 10px #00000008}
+.phone-chat-bubble small{display:block;font-size:8px;letter-spacing:.06em;font-weight:850;margin-bottom:4px}
+.phone-chat-bubble.user{background:#ff5a14;color:#fff;align-self:flex-end;border-radius:14px 14px 4px 14px}
+.phone-chat-bubble.user small{color:#ffe5d8}
+.phone-chat-bubble.advisor{background:#fff;color:#17212c;align-self:flex-start;border-radius:14px 14px 14px 4px;border:1px solid #e6e8eb}
+.phone-chat-bubble.advisor small{color:#d65319}
+.phone-chat-bubble em{font-size:9px;color:#69737d;font-style:normal}
+.iphone-chat-mode .lock-foot{opacity:.25}
+.business-clarifier{display:inline-block;border-left:3px solid #ff5a14;padding:8px 0 8px 13px;color:#ffbc99!important;font-size:13px!important;line-height:1.5!important}
+.footer-ghost{font-size:clamp(48px,15.3vw,205px)!important;font-weight:800!important;letter-spacing:-.025em!important;line-height:1.18!important;max-width:100%;overflow:visible;margin:45px auto 6px;text-align:center;white-space:nowrap;font-kerning:normal}
+@media(max-width:860px){.hero-side-note{display:none}}
+@media(max-width:600px){.footer-ghost{font-size:clamp(46px,15vw,96px)!important;letter-spacing:-.02em!important}.step-visual:has(.step-chat){min-height:220px}.hero-preview{min-height:345px}.iphone-chat-mode .iphone-notifications{top:64px}}

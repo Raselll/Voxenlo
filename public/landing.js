@@ -4,8 +4,8 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.quer
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 const heroScreens={
  voice: '<div class="hero-preview-top"><span class="hero-preview-avatar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2c2 4 4 6 8 7l2-3 4 2v4c0 2-2 2-4 2C10 20 4 14 3 7c0-2 0-4 2-4z"/></svg></span><div><small>AI RECEPTIONIST</small><strong>Call received. Conversation handled.</strong></div></div><div class="hero-chat">“Hi, can I place an order for pickup?”</div><div class="hero-chat answer">“Absolutely! What would you like to order?”</div><div class="hero-preview-foot">✓ Customer request captured · illustrative</div>',
- advisor: '<div class="hero-preview-top"><span class="hero-preview-avatar">✳</span><div><small>OWNER INTELLIGENCE</small><strong>Your daily briefing.</strong></div></div><div class="hero-alert-card"><small>SALES SUMMARY</small><strong>Sales are up 18.4%.</strong><p>Compared with the previous period. Example data.</p></div><div class="hero-alert-card"><small>ADVISOR RECOMMENDATION</small><strong>Plan around your busiest hours.</strong><p>Review staffing and inventory before the rush.</p></div>',
- business: '<div class="hero-preview-top"><span class="hero-preview-avatar">↗</span><div><small>VOICE + ADVISOR</small><strong>A complete business picture.</strong></div></div><div class="hero-alert-card"><small>WHAT CUSTOMERS WANT</small><strong>27 callers requested a new service.</strong><p>Illustrative customer demand from Voice.</p></div><div class="hero-alert-card"><small>WHAT THE OWNER CAN DO</small><strong>Test demand for this service.</strong><p>Advisor recommends a small pilot based on available data.</p></div>'
+ advisor: '<div class="hero-preview-top"><span class="hero-preview-avatar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6c0-3.6-4.8-4.5-6.2-1.3A4.2 4.2 0 0 0 4 11a4.5 4.5 0 0 0 1.8 7.2c1.4 3.3 6.2 3.1 6.2.8Z"/><path d="M12 19V6c0-3.6 4.8-4.5 6.2-1.3A4.2 4.2 0 0 1 20 11a4.5 4.5 0 0 1-1.8 7.2c-1.4 3.3-6.2 3.1-6.2.8Z"/><path d="M7 10c1.6 0 2.4 1 2.4 2.2M17 10c-1.6 0-2.4 1-2.4 2.2"/></svg></span><div><small>VOXENLO ADVISOR</small><strong>Your AI partner for business decisions.</strong></div></div><div class="advisor-conversation"><div class="advisor-chat-label owner-label">OWNER</div><div class="advisor-chat-bubble owner">How much did we sell yesterday?</div><div class="advisor-chat-label ai-label">VOXENLO ADVISOR</div><div class="advisor-chat-bubble ai">Your recorded sales were $4,820, up 18.4% versus the previous day. Your best seller was the Signature bowl.</div></div><div class="hero-preview-foot">✳ Example using fictional POS data</div>',
+ business: '<div class="hero-preview-top"><span class="hero-preview-avatar">↗</span><div><small>VOICE + ADVISOR</small><strong>Voice + Advisor in one workspace.</strong></div></div><div class="hero-alert-card"><small>WHAT CUSTOMERS WANT</small><strong>27 callers requested a new service.</strong><p>Illustrative customer demand from Voice.</p></div><div class="hero-alert-card"><small>WHAT THE OWNER CAN DO</small><strong>Test demand for this service.</strong><p>Combined insights are planned and shown here as an illustration.</p></div>'
 };
 let heroActive='voice';let heroTimer;
 function showHero(name){
@@ -36,7 +36,14 @@ let alertSelected='sales';
 const alertKeys=['sales','product','question'];
 function showAlert(key){
  alertSelected=key;
- const root=$('#iphone-notifications');if(!root)return;root.innerHTML=alerts[key].map(x=>'<div class="ios-notification"><div class="ios-note-head"><span class="ios-app-icon">V</span><span>VOXENLO ADVISOR</span><time>'+x.when+'</time></div><strong>'+x.title+'</strong><p>'+x.body+'</p></div>').join('');
+ const root=$('#iphone-notifications');if(!root)return;
+ const isChat=key==='question';
+ $('.iphone-bezel')?.classList.toggle('iphone-chat-mode',isChat);
+ if(isChat){
+ root.innerHTML='<div class="iphone-chat-header"><span class="chat-avatar">V</span><div><strong>Voxenlo Advisor</strong><small>Illustrative conversation</small></div></div><div class="iphone-chat-thread"><div class="phone-chat-bubble user"><small>OWNER</small>How much did I sell yesterday?</div><div class="phone-chat-bubble advisor"><small>VOXENLO ADVISOR</small>$4,820 in recorded sales, up 18.4% compared with the prior day.<br><em>Example data only.</em></div><div class="phone-chat-bubble advisor"><small>SUGGESTION</small>Your best seller was the Signature bowl. Check stock before the next rush.</div></div>';
+ }else{
+ root.innerHTML=alerts[key].map(x=>'<div class="ios-notification"><div class="ios-note-head"><span class="ios-app-icon">V</span><span>VOXENLO ADVISOR</span><time>'+x.when+'</time></div><strong>'+x.title+'</strong><p>'+x.body+'</p></div>').join('');
+ }
  $$('.alert-tabs button').forEach(b=>{const current=b.dataset.alert===key;b.classList.toggle('active',current);b.setAttribute('aria-selected',String(current))});
  const i=alertKeys.indexOf(key)+1;$('#alert-count').textContent=String(i).padStart(2,'0')+' / 03';
 }
