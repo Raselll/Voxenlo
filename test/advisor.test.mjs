@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {seed,order} from '../core.mjs';import {report,refreshAlerts} from '../advisor.mjs';
+test('growth alerts deduplicate and report exact order value',()=>{const s=seed(),now=Date.now()+1000;const a=order(s,[{productId:'shawarma',quantity:10}]),b=order(s,[{productId:'shawarma',quantity:20}]);a.createdAt=new Date(now-35*86400000).toISOString();s.orders=[a,b];assert.equal(report(s,now).orderValue,259.8);assert.equal(refreshAlerts(s,now).length,1);assert.equal(refreshAlerts(s,now).length,1)});
