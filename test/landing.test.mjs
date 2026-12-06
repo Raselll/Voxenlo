@@ -18,9 +18,9 @@ test('Advisor includes owner and assistant messages',()=>{
  assert.match(js,/iphone-chat-mode/);
 });
 test('Business is defined as bundle with planned cross-analysis',()=>{
- assert.match(html,/Voice \+ Advisor bundle/);
- assert.match(html,/planned addition/);
- assert.match(html,/One plan\. Both modules/);
+ assert.match(html,/Voice \+ Advisor/);
+ assert.match(html,/Planned later: insights combining/);
+ assert.match(html,/Business is not a third AI/);
 });
 test('footer and popup fixes remain in stylesheet',()=>{
  assert.match(css,/\.hero-note-copy/);
