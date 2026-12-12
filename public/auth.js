@@ -16,7 +16,7 @@ async function config(){
    hint.classList.toggle('google-active',googlePlacesReady);
    hint.textContent=googlePlacesReady?'Start typing to see suggested addresses from Google Maps. You can still enter an address manually.':'Google address suggestions are not activated yet. You can enter your address manually.';
   }
-  if(!data.configured)inform('Account registration is not available yet. Configure your Voxenlo Supabase connection before creating accounts.');
+  if(!data.configured)inform('Account registration is not available yet. Save Supabase settings in a private .env file (not .env.example) in the folder where you run npm start, then restart the server.');
   return data;
  }catch{return {configured:false,placesConfigured:false}}
 }
@@ -28,8 +28,21 @@ if(forgot)forgot.addEventListener('submit',async e=>{e.preventDefault();const bt
 const reset=$('#reset-form');
 if(reset){const fragment=new URLSearchParams(location.hash.slice(1));const accessToken=fragment.get('access_token')||'';const error=fragment.get('error_description');history.replaceState(null,'',location.pathname);if(error)inform(error);else if(!accessToken)inform('Please open the secure reset link from your email.');reset.addEventListener('submit',async e=>{e.preventDefault();if(!accessToken){inform('Missing recovery token. Request a new password reset link.');return}const b=Object.fromEntries(new FormData(reset));if(b.password!==b.confirm_password){inform('Passwords do not match.');return}if(!validPassword(b.password)){inform('Password needs 8+ characters, a capital letter and a special character.');return}const btn=reset.querySelector('button[type=submit]');busy(btn,true);try{await api('reset',{token:accessToken,password:b.password});inform('Password updated. Redirecting to login…',true);setTimeout(()=>location.assign('/login'),1200)}catch(err){inform(err.message)}finally{busy(btn,false)}})}
 function validPassword(v){return typeof v==='string'&&v.length>=8&&v.length<=128&&/[A-Z]/.test(v)&&/[^A-Za-z0-9\s]/.test(v)}
+function formatNorthAmericanPhone(v){
+ let digits=String(v||'').replace(/\D/g,'');
+ if(digits.length===11&&digits[0]==='1')digits=digits.slice(1);
+ digits=digits.slice(0,10);
+ if(digits.length<=3)return digits;
+ if(digits.length<=6)return digits.slice(0,3)+'-'+digits.slice(3);
+ return digits.slice(0,3)+'-'+digits.slice(3,6)+'-'+digits.slice(6);
+}
 const signup=$('#signup-form');
 if(signup){
+ const phoneInput=signup.elements.phone;
+ if(phoneInput){
+  phoneInput.addEventListener('input',()=>{phoneInput.value=formatNorthAmericanPhone(phoneInput.value);phoneInput.setCustomValidity('')});
+  phoneInput.addEventListener('blur',()=>{phoneInput.value=formatNorthAmericanPhone(phoneInput.value)});
+ }
  const steps=$$('.signup-step'),bars=$$('.progress-bars i'),back=$('#signup-back'),next=$('#signup-next'),submit=$('#signup-submit'),label=$('#signup-step-label');let step=0;
  const allowed=new Set(['voice','advisor','business','business-plus']);const selection=new URLSearchParams(location.search).get('plan');
  if(allowed.has(selection)){const r=signup.querySelector('input[name="focus"][value="'+selection+'"]');if(r)r.checked=true}
@@ -48,7 +61,11 @@ if(signup){
  function validateStep(){for(const field of steps[step].querySelectorAll('input, select')){if(field.disabled||field.type==='hidden')continue;if(!field.checkValidity()){field.reportValidity();return false}}return true}
  next.addEventListener('click',()=>{if(!validateStep())return;show(Math.min(step+1,steps.length-1));if(step===steps.length-1){const f=new FormData(signup);$('#signup-review').replaceChildren();for(const t of [(f.get('first_name')||'')+' '+(f.get('last_name')||''),f.get('email'),f.get('business_name')]){const node=document.createElement('span');node.textContent=String(t||'');$('#signup-review').appendChild(node)}}});
  back.addEventListener('click',()=>show(Math.max(0,step-1)));
- signup.addEventListener('submit',async e=>{e.preventDefault();if(step!==steps.length-1){inform('Please complete the account setup steps before creating your account.');return}if(!validateStep())return;const form=Object.fromEntries(new FormData(signup));if(form.password!==form.confirm_password){inform('Passwords do not match.');return}if(!validPassword(form.password)){inform('Password needs 8+ characters, a capital letter and a special character.');return}if(form.consent!=='on'){inform('Please accept the account creation terms.');return}busy(submit,true);try{const data=await api('signup',form);if(data.requiresEmailConfirmation){location.assign('/check-email?email='+encodeURIComponent(form.email))}else location.assign('/app')}catch(err){inform(err.message)}finally{busy(submit,false)}});
+ signup.addEventListener('submit',async e=>{e.preventDefault();if(step!==steps.length-1){inform('Please complete the account setup steps before creating your account.');return}if(!validateStep())return;const form=Object.fromEntries(new FormData(signup));
+form.phone=formatNorthAmericanPhone(form.phone);
+if(!/^\d{3}-\d{3}-\d{4}$/.test(form.phone)){inform('Enter a 10-digit phone number, for example 514-555-1234.');phoneInput?.focus();return}
+if(form.consent!=='on'||form.terms_version!=='2026-12-12'){inform('Please read and accept the Terms of Service and acknowledge the Privacy Policy.');return}
+if(form.password!==form.confirm_password){inform('Passwords do not match.');return}if(!validPassword(form.password)){inform('Password needs 8+ characters, a capital letter and a special character.');return}if(form.consent!=='on'){inform('Please read and accept the Terms of Service and acknowledge the Privacy Policy.');return}busy(submit,true);try{const data=await api('signup',form);if(data.requiresEmailConfirmation){location.assign('/check-email?email='+encodeURIComponent(form.email))}else location.assign('/app')}catch(err){inform(err.message)}finally{busy(submit,false)}});
  // Google Places API (New) is called through Voxenlo's server: no API key in browser code.
  const address=$('#business-address'),suggestions=$('#address-suggestions'),hint=$('#places-hint');
  let timer,sequence=0,selectionInProgress=false;

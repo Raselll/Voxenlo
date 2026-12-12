@@ -30,3 +30,21 @@
 .field-hint.google-active{color:#17693a}
 .field-hint.google-error{color:#b04716}
 @media(max-width:620px){#business-address.address-confirmed{font-size:15px}.address-suggestions{max-height:250px}}
+
+/* Legal consent and readable policy documents. */
+.auth-check.legal-agreement{align-items:flex-start}
+.legal-agreement a{color:#cf4a13;text-decoration:underline;text-underline-offset:2px;font-weight:800}
+.legal-agreement a:hover{color:#a93705}
+.legal-page{max-width:850px}
+.legal-page .auth-brand{margin-bottom:25px}
+.legal-card{padding:37px 46px}
+.legal-card h1{font-size:clamp(28px,4vw,44px)}
+.legal-card h2{font-size:21px;letter-spacing:-.03em;margin:30px 0 10px}
+.legal-card p,.legal-card li{line-height:1.8;color:#475467;font-size:14px}
+.legal-card ul{padding-left:23px}
+.legal-card strong{color:#242b36}
+.legal-card .legal-version{font-size:12px;color:#7a8494;margin:8px 0 25px}
+.legal-card .legal-status{background:#fff5eb;border:1px solid #ffdcc9;padding:14px 17px;border-radius:12px;color:#904410;font-size:13px}
+.legal-card .legal-nav{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #e7e9ed;padding-top:20px;margin-top:35px;font-size:13px}
+.legal-card .legal-nav a{font-weight:750;color:#cb4d12}
+@media(max-width:620px){.legal-card{padding:25px 21px}.legal-card h2{font-size:19px}}

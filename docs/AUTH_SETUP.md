@@ -66,3 +66,25 @@ Open `http://127.0.0.1:3000/signup`, sign up, confirm email if required, and log
 - When Supabase env variables are absent, local development mode stays available only for testing. Configure Supabase before exposing the application to customers.
 
 References: https://supabase.com/docs/guides/auth/passwords and https://supabase.com/docs/guides/auth/redirect-urls
+
+## Critical: use `.env`, not `.env.example`
+
+If the terminal says `.env not found. Continuing without it.`, Voxenlo is not reading your settings. The file `.env.example` is a **committed template**, not an active environment file.
+
+**On macOS, in the exact directory where you run `npm start`:**
+
+```bash
+# Stop npm start first (Ctrl+C).
+# Run in the Git repository containing server.mjs.
+cp -n .env.example .env
+git restore .env.example
+chmod 600 .env
+```
+
+Check that `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `AUTH_SESSION_SECRET` and `SITE_URL` are set in **`.env`**. If a screenshot or any public source exposed your `AUTH_SESSION_SECRET`, replace it immediately using `openssl rand -hex 32`. Never commit a populated `.env.example`.
+
+Restart `npm start` and visit `/api/auth/config`. `configured:true` means the server loaded the required settings; only a real signup/login test confirms authentication. `placesConfigured:false` is fine until a Google key is added.
+
+## Phone and legal consent
+
+The sign-up form accepts a ten-digit North American number formatted `514-555-1234` (with automatic hyphens). The server rejects malformed numbers independently. The last step requires acceptance of [Terms of Service](/terms) and acknowledgment of [Privacy Policy](/privacy). The accepted document version and server timestamp are saved in Supabase user metadata for this developer implementation. For a commercial launch, store immutable consent records in a server-managed audit table and have the legal documents reviewed, translated if required, and updated with the registered business identity and privacy contact.

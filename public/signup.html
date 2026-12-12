@@ -21,7 +21,7 @@
 <div class="auth-grid"><label>First name <input name="first_name" autocomplete="given-name" maxlength="80" required></label>
 <label>Last name <input name="last_name" autocomplete="family-name" maxlength="80" required></label></div>
 <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-<label>Phone <input type="tel" name="phone" autocomplete="tel" placeholder="+1 514 555 1234" maxlength="30" required></label>
+<label>Phone <input type="tel" id="signup-phone" name="phone" autocomplete="tel-national" inputmode="tel" placeholder="514-555-1234" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Enter 10 digits in 514-555-1234 format" required><small>Canadian / U.S. phone number: 3 digits – 3 digits – 4 digits.</small></label>
 </section>
 <section class="signup-step" data-step="2" hidden><h2>Tell us about your business.</h2><p class="step-subtitle">Help us personalize your workspace. Google address suggestions are optional.</p>
 <label>Business name <input name="business_name" autocomplete="organization" maxlength="120" required></label>
@@ -44,7 +44,7 @@
 <section class="signup-step" data-step="3" hidden><h2>Secure your account.</h2><p class="step-subtitle">Last step. Create your password and review the details below.</p>
 <label>Password <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><small>At least 8 characters, one capital letter and one special character.</small></label>
 <label>Confirm password <input name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
-<label class="auth-check"><input type="checkbox" name="consent" required><span>I agree to creating a Voxenlo account and understand that signup does not start a paid subscription.</span></label>
+<label class="auth-check legal-agreement"><input type="checkbox" name="consent" required><span>I have read and agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> and acknowledge the <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. I understand that creating an account does not start a paid subscription.</span></label><input type="hidden" name="terms_version" value="2026-12-12">
 <div id="signup-review" class="signup-review"></div>
 </section>
 <div class="form-actions"><button id="signup-back" type="button" class="auth-back" hidden>Back</button><button type="button" id="signup-next" class="auth-primary">Continue →</button><button type="submit" id="signup-submit" class="auth-primary" hidden disabled>Create account →</button></div>

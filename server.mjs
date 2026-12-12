@@ -9,6 +9,7 @@ import {syncSquare} from './square.mjs';
 import {seed,id,insights,order} from './core.mjs';
 import {authConfigured,validPassword,safeNext,supabaseAuth,currentUser,setAuthCookie,clearAuthCookie,sessionToken} from './auth.mjs';
 import {placesConfigured,allowPlacesRequest,placesAutocomplete,placesDetails} from './places.mjs';
+import {normalizeNorthAmericanPhone} from './phone.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const localStore=path.join(root,'store.json');
@@ -47,7 +48,7 @@ function privateState(user){
 const publicFiles={
  '/':'index.html','/login':'login.html','/signup':'signup.html',
  '/forgot-password':'forgot-password.html','/reset-password':'reset-password.html',
- '/check-email':'check-email.html','/auth.css':'auth.css','/auth.js':'auth.js',
+ '/check-email':'check-email.html','/terms':'terms.html','/privacy':'privacy.html','/auth.css':'auth.css','/auth.js':'auth.js',
  '/landing.css':'landing.css','/landing.js':'landing.js','/app.js':'app.js',
  '/style.css':'style.css','/logo.png':'logo.png','/brand-mark.png':'brand-mark.png','/favicon.svg':'favicon.svg'
 };
@@ -92,9 +93,9 @@ const server=http.createServer(async(req,res)=>{
     setAuthCookie(res,data);return json({ok:true,redirect:safeNext(b.next)});
    }
    if(pathname==='/api/auth/signup'){
-    if(!email(b.email)||!validPassword(b.password)||b.password!==b.confirm_password||b.consent!=='on'||!text(b.first_name)||!text(b.last_name)||!text(b.business_name)||!text(b.industry))return json({error:'Review the required fields, password and consent.'},400);
+    if(!email(b.email)||!validPassword(b.password)||b.password!==b.confirm_password||b.consent!=='on'||b.terms_version!=='2026-12-12'||!text(b.first_name)||!text(b.last_name)||!text(b.business_name)||!text(b.industry)||!normalizeNorthAmericanPhone(b.phone))return json({error:'Review the required fields, 10-digit phone number and Terms of Service acceptance.'},400);
     if(!allowedPlans.has(b.focus))return json({error:'Choose a Voxenlo product.'},400);
-    const metadata={first_name:text(b.first_name,80),last_name:text(b.last_name,80),phone:text(b.phone,30),business_name:text(b.business_name,120),industry:text(b.industry,80),focus:b.focus,address:text(b.address,240),city:text(b.city,100),region:text(b.region,100),postal_code:text(b.postal_code,30),country:text(b.country,80),website:text(b.website,250),place_id:text(b.place_id,250)};
+    const metadata={first_name:text(b.first_name,80),last_name:text(b.last_name,80),phone:normalizeNorthAmericanPhone(b.phone),business_name:text(b.business_name,120),industry:text(b.industry,80),focus:b.focus,terms_version:'2026-12-12',terms_accepted_at:new Date().toISOString(),privacy_notice_version:'2026-12-12',address:text(b.address,240),city:text(b.city,100),region:text(b.region,100),postal_code:text(b.postal_code,30),country:text(b.country,80),website:text(b.website,250),place_id:text(b.place_id,250)};
     const confirm=new URL('/login',process.env.SITE_URL||'http://127.0.0.1:'+port);
     const data=await supabaseAuth('signup?redirect_to='+encodeURIComponent(confirm.toString()),'POST',{email:String(b.email).toLowerCase(),password:b.password,data:metadata});
     if(data.access_token&&data.refresh_token)setAuthCookie(res,data);
