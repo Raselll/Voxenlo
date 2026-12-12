@@ -6,7 +6,20 @@ const notice=$('#auth-notice');
 function inform(message,success=false){if(!notice)return;notice.textContent=message;notice.classList.toggle('success',!!success);notice.hidden=false;notice.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function busy(button,value){if(!button)return;button.disabled=!!value;if(value){button.dataset.originalText=button.textContent;button.textContent='Please wait…'}else{button.textContent=button.dataset.originalText||button.textContent}}
 async function api(path,payload){const r=await fetch('/api/auth/'+path,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(payload)});const result=await r.json().catch(()=>({}));if(!r.ok)throw Error(result.error||'Something went wrong. Please try again.');return result}
-async function config(){try{const r=await fetch('/api/auth/config');const data=await r.json();if(!data.configured)inform('Account login is not connected yet. Set up a dedicated Voxenlo Supabase project using docs/AUTH_SETUP.md.');return data}catch{return {configured:false,placesConfigured:false}}}
+let googlePlacesReady=false;
+async function config(){
+ try{
+  const r=await fetch('/api/auth/config');const data=await r.json();
+  googlePlacesReady=!!data.placesConfigured;
+  const hint=$('#places-hint');
+  if(hint){
+   hint.classList.toggle('google-active',googlePlacesReady);
+   hint.textContent=googlePlacesReady?'Start typing to see suggested addresses from Google Maps. You can still enter an address manually.':'Google address suggestions are not activated yet. You can enter your address manually.';
+  }
+  if(!data.configured)inform('Account registration is not available yet. Configure your Voxenlo Supabase connection before creating accounts.');
+  return data;
+ }catch{return {configured:false,placesConfigured:false}}
+}
 if($('#confirmation-email')){const email=new URLSearchParams(location.search).get('email');if(email&&email.length<254)$('#confirmation-email').textContent=email}
 const login=$('#login-form');
 if(login)login.addEventListener('submit',async e=>{e.preventDefault();const btn=login.querySelector('button[type=submit]');busy(btn,true);try{const b=Object.fromEntries(new FormData(login));const result=await api('login',b);location.assign(result.redirect||'/app')}catch(error){inform(error.message)}finally{busy(btn,false)}});
@@ -20,16 +33,108 @@ if(signup){
  const steps=$$('.signup-step'),bars=$$('.progress-bars i'),back=$('#signup-back'),next=$('#signup-next'),submit=$('#signup-submit'),label=$('#signup-step-label');let step=0;
  const allowed=new Set(['voice','advisor','business','business-plus']);const selection=new URLSearchParams(location.search).get('plan');
  if(allowed.has(selection)){const r=signup.querySelector('input[name="focus"][value="'+selection+'"]');if(r)r.checked=true}
- function show(n){step=n;steps.forEach((s,i)=>s.hidden=i!==n);bars.forEach((b,i)=>b.classList.toggle('current',i<=n));label.textContent='Step '+(n+1)+' of '+steps.length;back.hidden=n===0;next.hidden=n===steps.length-1;submit.hidden=n!==steps.length-1;document.querySelector('.auth-card').scrollIntoView({block:'start',behavior:'smooth'})}
+ function show(n){
+  step=n;
+  const last=n===steps.length-1;
+  steps.forEach((s,i)=>{s.hidden=i!==n});
+  bars.forEach((b,i)=>b.classList.toggle('current',i<=n));
+  label.textContent='Step '+(n+1)+' of '+steps.length;
+  back.hidden=n===0;
+  next.hidden=last;next.disabled=last;
+  submit.hidden=!last;submit.disabled=!last;
+  if(notice&&!notice.textContent.startsWith('Account registration is not available'))notice.hidden=true;
+  document.querySelector('.auth-card').scrollIntoView({block:'start',behavior:'smooth'});
+ }
  function validateStep(){for(const field of steps[step].querySelectorAll('input, select')){if(field.disabled||field.type==='hidden')continue;if(!field.checkValidity()){field.reportValidity();return false}}return true}
  next.addEventListener('click',()=>{if(!validateStep())return;show(Math.min(step+1,steps.length-1));if(step===steps.length-1){const f=new FormData(signup);$('#signup-review').replaceChildren();for(const t of [(f.get('first_name')||'')+' '+(f.get('last_name')||''),f.get('email'),f.get('business_name')]){const node=document.createElement('span');node.textContent=String(t||'');$('#signup-review').appendChild(node)}}});
  back.addEventListener('click',()=>show(Math.max(0,step-1)));
- signup.addEventListener('submit',async e=>{e.preventDefault();if(!validateStep())return;const form=Object.fromEntries(new FormData(signup));if(form.password!==form.confirm_password){inform('Passwords do not match.');return}if(!validPassword(form.password)){inform('Password needs 8+ characters, a capital letter and a special character.');return}if(form.consent!=='on'){inform('Please accept the account creation terms.');return}busy(submit,true);try{const data=await api('signup',form);if(data.requiresEmailConfirmation){location.assign('/check-email?email='+encodeURIComponent(form.email))}else location.assign('/app')}catch(err){inform(err.message)}finally{busy(submit,false)}});
- // Google Places API (New), using a server-side key just as BandWhip does.
- const address=$('#business-address'),suggestions=$('#address-suggestions');let timer,sequence=0;
- const sessionToken=(globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():'voxenlo-session';
- address?.addEventListener('input',()=>{signup.elements.place_id.value='';suggestions.hidden=true;suggestions.replaceChildren();const text=address.value.trim();if(text.length<3)return;const id=++sequence;clearTimeout(timer);timer=setTimeout(async()=>{try{const r=await fetch('/api/places/autocomplete?input='+encodeURIComponent(text)+'&sessionToken='+encodeURIComponent(sessionToken));if(!r.ok)return;const data=await r.json();if(id!==sequence)return;for(const item of data.suggestions||[]){const btn=document.createElement('button');btn.type='button';const title=document.createElement('strong'),sub=document.createElement('small');title.textContent=item.mainText;sub.textContent=item.secondaryText;btn.append(title,sub);btn.addEventListener('click',async()=>{suggestions.hidden=true;address.value=item.text||item.mainText;try{const x=await fetch('/api/places/details?placeId='+encodeURIComponent(item.placeId)+'&sessionToken='+encodeURIComponent(sessionToken));if(!x.ok)return;const p=await x.json();address.value=p.address||p.formattedAddress;signup.elements.city.value=p.city||'';signup.elements.region.value=p.region||'';signup.elements.postal_code.value=p.postalCode||'';signup.elements.country.value=p.country||'';signup.elements.place_id.value=p.placeId||'';$('#places-hint').textContent='✓ Address selected from Google Places.'}catch{}});suggestions.appendChild(btn)}suggestions.hidden=!suggestions.children.length}catch{}},350)});
- document.addEventListener('click',e=>{if(suggestions&&!suggestions.contains(e.target)&&e.target!==address)suggestions.hidden=true});
+ signup.addEventListener('submit',async e=>{e.preventDefault();if(step!==steps.length-1){inform('Please complete the account setup steps before creating your account.');return}if(!validateStep())return;const form=Object.fromEntries(new FormData(signup));if(form.password!==form.confirm_password){inform('Passwords do not match.');return}if(!validPassword(form.password)){inform('Password needs 8+ characters, a capital letter and a special character.');return}if(form.consent!=='on'){inform('Please accept the account creation terms.');return}busy(submit,true);try{const data=await api('signup',form);if(data.requiresEmailConfirmation){location.assign('/check-email?email='+encodeURIComponent(form.email))}else location.assign('/app')}catch(err){inform(err.message)}finally{busy(submit,false)}});
+ // Google Places API (New) is called through Voxenlo's server: no API key in browser code.
+ const address=$('#business-address'),suggestions=$('#address-suggestions'),hint=$('#places-hint');
+ let timer,sequence=0,selectionInProgress=false;
+ let sessionToken=(globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():'voxenlo-address';
+ function setOpen(open){suggestions.hidden=!open;address.setAttribute('aria-expanded',String(open))}
+ function clearSuggestions(){suggestions.replaceChildren();setOpen(false)}
+ const setHint=(message,kind='')=>{hint.textContent=message;hint.classList.toggle('google-error',kind==='error');hint.classList.toggle('google-active',kind==='success')};
+ async function chooseAddress(item){
+  sequence++;clearTimeout(timer);selectionInProgress=true;setOpen(false);
+  address.value=item.mainText||item.text||'';
+  setHint('Looking up address details…');
+  try{
+   const response=await fetch('/api/places/details?placeId='+encodeURIComponent(item.placeId)+'&sessionToken='+encodeURIComponent(sessionToken));
+   if(!response.ok)throw Error('Address details temporarily unavailable.');
+   const p=await response.json();
+   address.value=p.address||p.formattedAddress||item.mainText;
+   signup.elements.city.value=p.city||'';
+   signup.elements.region.value=p.region||'';
+   signup.elements.postal_code.value=p.postalCode||'';
+   signup.elements.country.value=p.country||'';
+   signup.elements.place_id.value=p.placeId||'';
+   address.classList.add('address-confirmed');
+   setHint('✓ Address selected from Google Maps. Review the fields below.','success');
+  }catch{
+   address.value=item.mainText||item.text||'';
+   setHint('Could not verify the address. Please check the details manually.','error');
+  }finally{
+   selectionInProgress=false;
+   sessionToken=(globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():'voxenlo-address';
+  }
+ }
+ function renderSuggestions(items){
+  clearSuggestions();
+  for(const item of items){
+   if(!item?.placeId)continue;
+   const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.setAttribute('aria-selected','false');
+   const info=document.createElement('span'),main=document.createElement('strong'),secondary=document.createElement('small');
+   main.textContent=item.mainText||item.text||'';
+   secondary.textContent=item.secondaryText||'';
+   info.append(main,secondary);b.append(info);
+   b.addEventListener('click',()=>chooseAddress(item));
+   suggestions.appendChild(b);
+  }
+  if(items.length){
+   const credit=document.createElement('div');credit.className='google-attribution';credit.textContent='Powered by Google Maps';credit.setAttribute('translate','no');suggestions.appendChild(credit);
+   setOpen(true);
+  }
+ }
+ address?.addEventListener('input',()=>{
+  if(selectionInProgress)return;
+  const query=address.value.trim();sequence++;clearTimeout(timer);clearSuggestions();
+  address.classList.remove('address-confirmed');signup.elements.place_id.value='';
+  if(!googlePlacesReady){if(query.length>=3)setHint('Google suggestions are not enabled yet; enter your address manually.');return}
+  if(query.length<3){setHint('Type at least 3 characters to search Google Maps.');return}
+  setHint('Searching Google Maps…');
+  const requestId=sequence;
+  timer=setTimeout(async()=>{
+   try{
+    const response=await fetch('/api/places/autocomplete?input='+encodeURIComponent(query)+'&sessionToken='+encodeURIComponent(sessionToken));
+    if(!response.ok)throw Error('Google Places unavailable');
+    const data=await response.json();
+    if(requestId!==sequence)return;
+    const items=data.suggestions||[];
+    renderSuggestions(items);
+    setHint(items.length?'Choose your address from the suggestions.':'No matching address found. You can enter it manually.',items.length?'success':'');
+   }catch{
+    if(requestId!==sequence)return;
+    clearSuggestions();
+    setHint('Address suggestions are unavailable right now. You can enter the address manually.','error');
+   }
+  },350);
+ });
+ address?.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){clearSuggestions();return}
+  if(!suggestions.hidden&&event.key==='ArrowDown'){
+   const first=suggestions.querySelector('button');if(first){event.preventDefault();first.focus()}
+  }
+ });
+ suggestions.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){event.preventDefault();clearSuggestions();address.focus();return}
+  const buttons=Array.from(suggestions.querySelectorAll('button'));
+  const current=buttons.indexOf(document.activeElement);
+  if(event.key==='ArrowDown'&&current<buttons.length-1){event.preventDefault();buttons[current+1].focus()}
+  else if(event.key==='ArrowUp'){event.preventDefault();if(current>0)buttons[current-1].focus();else address.focus()}
+ });
+ document.addEventListener('click',event=>{if(!suggestions.contains(event.target)&&event.target!==address)clearSuggestions()});
  show(0);
 }
 config();

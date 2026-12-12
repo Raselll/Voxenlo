@@ -44,7 +44,7 @@ BandWhip uses Google Places API **(New)** for address autocomplete/details, not 
 GOOGLE_MAPS_API_KEY=YOUR_SERVER_SIDE_GOOGLE_PLACES_KEY
 ```
 
-Signup continues to work **without** the key; addresses can be entered manually. Google Places may incur usage-based costs.
+Signup continues to work **without** the key; addresses can be entered manually. When configured, address suggestions appear while typing, selection fills street/city/province/postal code and visually confirms the address. Google Places may incur usage-based costs. Ensure Google Maps attribution is shown beside the suggestions.
 
 ## 4. Start and verify
 
@@ -55,7 +55,7 @@ npm start
 
 Open `http://127.0.0.1:3000/signup`, sign up, confirm email if required, and log in at `/login`. Authenticated users go to `/app`. Password recovery is at `/forgot-password`.
 
-`/api/auth/config` reports whether Supabase and Google Places are configured, without exposing private keys.
+`/api/auth/config` reports whether Supabase and Google Places are configured, without exposing private keys. Expect `{"configured":true,"placesConfigured":true}` if both providers are enabled. If either value is `false`, double-check `.env` and restart `npm start`. The signup wizard shows **Continue** through steps 1–3; **Create account** appears only on step 4.
 
 ## Security / current boundaries
 

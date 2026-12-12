@@ -21,7 +21,7 @@
 <div class="auth-grid"><label>First name <input name="first_name" autocomplete="given-name" maxlength="80" required></label>
 <label>Last name <input name="last_name" autocomplete="family-name" maxlength="80" required></label></div>
 <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-<label>Phone <input type="tel" name="phone" autocomplete="tel" placeholder="+1 514 555 1234" maxlength="30"></label>
+<label>Phone <input type="tel" name="phone" autocomplete="tel" placeholder="+1 514 555 1234" maxlength="30" required></label>
 </section>
 <section class="signup-step" data-step="2" hidden><h2>Tell us about your business.</h2><p class="step-subtitle">Help us personalize your workspace. Google address suggestions are optional.</p>
 <label>Business name <input name="business_name" autocomplete="organization" maxlength="120" required></label>
@@ -29,13 +29,17 @@
 <option>Restaurant &amp; food</option><option>Retail &amp; e-commerce</option><option>Professional services</option>
 <option>Garage &amp; automotive</option><option>Health &amp; wellness</option><option>Salon &amp; beauty</option>
 <option>Home services</option><option>Hospitality</option><option>Other</option></select></label>
-<label>Business address <div class="address-search"><input name="address" id="business-address" autocomplete="street-address" placeholder="Start typing your street address" maxlength="240"><div id="address-suggestions" class="address-suggestions" hidden></div></div></label>
+<label>Business address
+<div class="address-search">
+<input name="address" id="business-address" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="address-suggestions" aria-expanded="false" placeholder="Start typing your street address" maxlength="240">
+<div id="address-suggestions" class="address-suggestions" role="listbox" aria-label="Suggested business addresses" hidden></div>
+</div></label>
 <input type="hidden" name="place_id"><div class="auth-grid"><label>City <input name="city" autocomplete="address-level2" maxlength="100"></label>
 <label>Province / State <input name="region" autocomplete="address-level1" maxlength="100"></label></div>
 <div class="auth-grid"><label>Postal code <input name="postal_code" autocomplete="postal-code" maxlength="30"></label>
 <label>Country <input name="country" autocomplete="country-name" value="Canada" maxlength="80"></label></div>
 <label>Business website (optional) <input type="url" name="website" placeholder="https://yourbusiness.com" maxlength="250"></label>
-<p id="places-hint" class="field-hint">You can enter the address manually if Google Places is not configured.</p>
+<p id="places-hint" class="field-hint" role="status">Type a street address to search Google Maps, or enter it manually.</p>
 </section>
 <section class="signup-step" data-step="3" hidden><h2>Secure your account.</h2><p class="step-subtitle">Last step. Create your password and review the details below.</p>
 <label>Password <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><small>At least 8 characters, one capital letter and one special character.</small></label>
@@ -43,6 +47,6 @@
 <label class="auth-check"><input type="checkbox" name="consent" required><span>I agree to creating a Voxenlo account and understand that signup does not start a paid subscription.</span></label>
 <div id="signup-review" class="signup-review"></div>
 </section>
-<div class="form-actions"><button id="signup-back" type="button" class="auth-back" hidden>Back</button><button type="button" id="signup-next" class="auth-primary">Continue →</button><button type="submit" id="signup-submit" class="auth-primary" hidden>Create account →</button></div>
+<div class="form-actions"><button id="signup-back" type="button" class="auth-back" hidden>Back</button><button type="button" id="signup-next" class="auth-primary">Continue →</button><button type="submit" id="signup-submit" class="auth-primary" hidden disabled>Create account →</button></div>
 </form><p class="auth-switch">Already have an account? <a href="/login">Log in</a></p></section>
 <p class="auth-under"><a href="/">← Back to Voxenlo</a> <span>Secure access powered by Supabase</span></p></div></main></body></html>
