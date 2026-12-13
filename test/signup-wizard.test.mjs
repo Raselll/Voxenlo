@@ -34,3 +34,15 @@ test('provider status is honest when Google or Supabase configuration is missing
  assert.match(js,/Google suggestions are not enabled yet/);
  assert.match(js,/Account registration is not available yet/);
 });
+
+test('final signup review communicates the selected solution rather than duplicating personal details',()=>{
+ assert.match(html,/aria-label="Selected Voxenlo solution"/);
+ assert.match(js,/function renderSignupReview\(\)/);
+ assert.match(js,/review\.replaceChildren\(head,product,business,foot\)/);
+ assert.match(js,/Change plan/);
+ assert.match(js,/Your account is free to create/);
+ assert.match(js,/No charge today/);
+ assert.doesNotMatch(js,/for\(const t of \[\(f\.get\('first_name'\)/);
+ assert.match(css,/\.review-product/);
+ assert.match(css,/\.review-company/);
+});

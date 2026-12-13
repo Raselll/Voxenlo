@@ -88,3 +88,9 @@ Restart `npm start` and visit `/api/auth/config`. `configured:true` means the se
 ## Phone and legal consent
 
 The sign-up form accepts a ten-digit North American number formatted `514-555-1234` (with automatic hyphens). The server rejects malformed numbers independently. The last step requires acceptance of [Terms of Service](/terms) and acknowledgment of [Privacy Policy](/privacy). The accepted document version and server timestamp are saved in Supabase user metadata for this developer implementation. For a commercial launch, store immutable consent records in a server-managed audit table and have the legal documents reviewed, translated if required, and updated with the registered business identity and privacy contact.
+
+## Brevo SMTP: branded Voxenlo confirmation emails (same approach as BandWhip)
+
+BandWhip/MecaTrex uses **Supabase Auth with Brevo Custom SMTP** for signup-confirmation and password-reset emails. Its separate `BREVO_API_KEY` is used only for other transactional notifications. Voxenlo must use its **own verified sender and SMTP credentials**, not BandWhip's production secrets or customer lists.
+
+See [VOXENLO_EMAIL_BRANDING.md](VOXENLO_EMAIL_BRANDING.md) for the click-by-click setup and the HTML email templates. Changing the web interface alone cannot change the email's From address: you must enable Custom SMTP in the **Voxenlo Supabase project**. Until this is done, email may still arrive from Supabase Auth. No SMTP credentials are stored in this repository.

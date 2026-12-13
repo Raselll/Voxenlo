@@ -59,7 +59,31 @@ if(signup){
   document.querySelector('.auth-card').scrollIntoView({block:'start',behavior:'smooth'});
  }
  function validateStep(){for(const field of steps[step].querySelectorAll('input, select')){if(field.disabled||field.type==='hidden')continue;if(!field.checkValidity()){field.reportValidity();return false}}return true}
- next.addEventListener('click',()=>{if(!validateStep())return;show(Math.min(step+1,steps.length-1));if(step===steps.length-1){const f=new FormData(signup);$('#signup-review').replaceChildren();for(const t of [(f.get('first_name')||'')+' '+(f.get('last_name')||''),f.get('email'),f.get('business_name')]){const node=document.createElement('span');node.textContent=String(t||'');$('#signup-review').appendChild(node)}}});
+ const planCopy={
+  voice:['Voice','Answer calls and help your customers, even when you are busy.'],
+  advisor:['Advisor','Understand your business data and receive useful owner insights.'],
+  business:['Business','Voice + Advisor, together in one workspace.'],
+  'business-plus':['Business Plus','Voice + Advisor, with a monthly 60-minute human business review.']
+ };
+ function reviewNode(tag,cls,value){const node=document.createElement(tag);node.className=cls;if(value!==undefined)node.textContent=String(value);return node}
+ function renderSignupReview(){
+  const review=$('#signup-review'),f=new FormData(signup),chosen=planCopy[f.get('focus')]||planCopy.business;
+  const head=reviewNode('div','review-head');
+  head.append(reviewNode('span','review-label','YOUR VOXENLO PLAN'),reviewNode('span','review-badge','No charge today'));
+  const product=reviewNode('div','review-product');
+  const symbol=reviewNode('span','review-symbol','V');symbol.setAttribute('aria-hidden','true');
+  const details=reviewNode('div','review-product-text');
+  details.append(reviewNode('strong','review-title',chosen[0]),reviewNode('p','review-description',chosen[1]));
+  product.append(symbol,details);
+  const business=reviewNode('div','review-company');
+  business.append(reviewNode('span','review-company-label','WORKSPACE FOR'),reviewNode('strong','review-company-name',f.get('business_name')||'Your business'));
+  const foot=reviewNode('div','review-actions');
+  const note=reviewNode('p','review-fineprint','Your account is free to create. A subscription is not activated by signing up.');
+  const edit=reviewNode('button','review-change','Change plan');edit.type='button';edit.addEventListener('click',()=>show(0));
+  foot.append(note,edit);
+  review.replaceChildren(head,product,business,foot);
+ }
+ next.addEventListener('click',()=>{if(!validateStep())return;show(Math.min(step+1,steps.length-1));if(step===steps.length-1)renderSignupReview()});
  back.addEventListener('click',()=>show(Math.max(0,step-1)));
  signup.addEventListener('submit',async e=>{e.preventDefault();if(step!==steps.length-1){inform('Please complete the account setup steps before creating your account.');return}if(!validateStep())return;const form=Object.fromEntries(new FormData(signup));
 form.phone=formatNorthAmericanPhone(form.phone);
