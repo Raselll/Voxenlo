@@ -48,3 +48,6 @@
 .legal-card .legal-nav{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #e7e9ed;padding-top:20px;margin-top:35px;font-size:13px}
 .legal-card .legal-nav a{font-weight:750;color:#cb4d12}
 @media(max-width:620px){.legal-card{padding:25px 21px}.legal-card h2{font-size:19px}}
+
+/* Phone number hint stays inside the field, never below it. */
+#signup-phone::placeholder{font-style:italic;color:#98a2b3;font-weight:400}

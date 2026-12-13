@@ -13,6 +13,9 @@ test('phone numbers normalize to XXX-XXX-XXXX',()=>{
 test('signup phone, Terms and Privacy UI are mandatory and accessible',()=>{
  const html=read('../public/signup.html'),js=read('../public/auth.js'),css=read('../public/auth.css');
  assert.match(html,/id="signup-phone"[^>]+pattern="\[0-9\]\{3\}-\[0-9\]\{3\}-\[0-9\]\{4\}"/);
+ assert.match(html,/placeholder="e\.g\. 514-555-1234"/);
+ assert.doesNotMatch(html,/Canadian \/ U\.S\. phone number: 3 digits/);
+ assert.match(css,/#signup-phone::placeholder\{font-style:italic/);
  assert.match(html,/href="\/terms"/);
  assert.match(html,/href="\/privacy"/);
  assert.match(html,/name="consent" required/);
