@@ -68,6 +68,7 @@ if(signup){
  function reviewNode(tag,cls,value){const node=document.createElement(tag);node.className=cls;if(value!==undefined)node.textContent=String(value);return node}
  function renderSignupReview(){
   const review=$('#signup-review'),f=new FormData(signup),chosen=planCopy[f.get('focus')]||planCopy.business;
+  review.dataset.plan=String(f.get('focus')||'business');
   const head=reviewNode('div','review-head');
   head.append(reviewNode('span','review-label','YOUR VOXENLO PLAN'),reviewNode('span','review-badge','No charge today'));
   const product=reviewNode('div','review-product');

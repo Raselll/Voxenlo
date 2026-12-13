@@ -160,3 +160,61 @@
 .plan-auth-link{display:inline-flex;margin-top:15px;align-items:center;justify-content:space-between;gap:7px;background:#ff5a14;color:#fff;border-radius:11px;padding:12px 15px;font-size:12px;font-weight:800;text-decoration:none;transition:background .2s}
 .plan-auth-link:hover{background:#e84b09;color:#fff}
 @media(max-width:760px){.nav-actions .text-link{display:none}}
+
+
+/* Voxenlo bundle identity: solo AI products remain orange; both together are warm gold. */
+:root{
+  --bundle-gold:#c6992d;
+  --bundle-gold-deep:#805b09;
+  --bundle-gold-bright:#e9c668;
+  --bundle-gold-soft:#fff8e7;
+  --bundle-gold-surface:#fffcf3;
+  --bundle-gold-border:#dfc16b;
+}
+/* Hero preview and top selector */
+.hero-window [data-hero-tab="business"]{color:var(--bundle-gold-bright);border-color:#d9b55a}
+.hero-window [data-hero-tab="business"][aria-selected="true"]{background:#fff1c4;color:var(--bundle-gold-deep);border-color:var(--bundle-gold-border)}
+.hero-window:has([data-hero-tab="business"][aria-selected="true"]) .hero-preview-avatar{background:#f8edca;color:var(--bundle-gold-deep)}
+.hero-window:has([data-hero-tab="business"][aria-selected="true"]) .hero-alert-card small{color:var(--bundle-gold-deep)}
+.hero-selector .selector-item--bundle{background:var(--bundle-gold-surface);box-shadow:inset 0 -3px 0 var(--bundle-gold-border)}
+.hero-selector .selector-item--bundle .selector-icon{color:var(--bundle-gold-deep);background:var(--bundle-gold-soft)}
+.hero-selector .selector-item--bundle small,.hero-selector .selector-item--bundle .selector-arrow{color:var(--bundle-gold-deep)}
+.hero-selector .selector-item--bundle:hover,.hero-selector .selector-item--bundle:focus-visible{background:#fff1cc;outline-color:var(--bundle-gold-border)}
+/* Business illustration (third step) */
+.step-card--bundle{border-color:var(--bundle-gold-border);background:var(--bundle-gold-surface)}
+.step-card--bundle .step-icon{color:var(--bundle-gold-deep);background:#fff0c2}
+.step-card--bundle .card-label{color:var(--bundle-gold-deep)}
+.step-card--bundle .step-visual{background:#fbf6e9}
+.step-card--bundle .business-preview-heading,.step-card--bundle .business-preview-source small,.step-card--bundle .business-preview-plus{color:var(--bundle-gold-deep)}
+.step-card--bundle .business-preview-result{background:#fff2ca;border-color:var(--bundle-gold-border)}
+.step-card--bundle .business-preview-result span{color:var(--bundle-gold-deep)}
+/* Dark Business section: brighter gold maintains contrast on navy. */
+.business--bundle .feature-copy>.eyebrow,.business--bundle .feature-copy h2 span{color:var(--bundle-gold-bright)}
+.business--bundle .business-clarifier{border-left-color:var(--bundle-gold-bright);color:#f9dc98!important}
+.business--bundle .combo-connector{color:var(--bundle-gold-bright)}
+.business--bundle .combo-card{border-color:#6b592e;background:#202932}
+.business--bundle .combo-icon{color:var(--bundle-gold-bright);background:#d0a13925}
+.business--bundle .combo-card small{color:#f1d188}
+/* Managed business review */
+.monthly-review--bundle{background:linear-gradient(180deg,#fffdf7,#fff)}
+.monthly-review--bundle .eyebrow,.monthly-review--bundle .monthly-review-copy h2 span,.monthly-review--bundle .link-arrow{color:var(--bundle-gold-deep)}
+.monthly-review--bundle .review-agenda{border-color:#ecdcb2;background:#fffaf0}
+.monthly-review--bundle .review-agenda-header span,.monthly-review--bundle .agenda-item>span{color:var(--bundle-gold-deep)}
+/* Pricing: both bundles gold; Business Plus has a more prominent treatment. */
+.plan-grid .plan-card--bundle{border:1.5px solid var(--bundle-gold-border);background:var(--bundle-gold-surface)}
+.plan-grid .plan-managed.plan-card--bundle{border:2px solid #d4ae47;background:linear-gradient(160deg,#fff8e3 0%,#fffdf5 100%);box-shadow:0 15px 36px #805b0915}
+.plan-card--bundle .plan-icon{background:#fff0c7;color:var(--bundle-gold-deep)}
+.plan-card--bundle .plan-bundle-tag{color:var(--bundle-gold-deep);background:#f8e9b9}
+.plan-card--bundle .plan-link{color:var(--bundle-gold-deep)}
+.plan-card--bundle .plan-price-amount{color:var(--bundle-gold-deep)}
+.plan-card--bundle .plan-review-benefits span:before{color:var(--bundle-gold-deep)}
+/* Primary orange CTA buttons deliberately remain brand orange across all plans. */
+.start-option--bundle{background:var(--bundle-gold-surface);border-color:var(--bundle-gold-border)}
+.start-option--managed{background:#fff5d9;border-color:#d5af4c}
+.start-option--bundle .start-option-label,.start-option--bundle .start-option-arrow{color:var(--bundle-gold-deep)}
+.start-option--bundle:hover,.start-option--bundle:focus-visible{background:#fff0cb;border-color:#c59b35;box-shadow:0 10px 24px #805b0914}
+.footer-links .footer-bundle-link{color:#efd285}
+.footer-links .footer-bundle-link:hover,.footer-links .footer-bundle-link:focus-visible{color:#fff0b7}
+@media(prefers-reduced-motion:reduce){
+ .hero-selector .selector-item--bundle,.start-option--bundle{transition:none}
+}

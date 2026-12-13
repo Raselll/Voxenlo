@@ -68,3 +68,15 @@
 
 /* Phone number hint stays inside the field, never below it. */
 #signup-phone::placeholder{font-style:italic;color:#98a2b3;font-weight:400}
+
+
+/* Bundle selection in signup and the final review: Voice/Advisor stay orange. */
+:root{--signup-gold:#c6992d;--signup-gold-deep:#805b09;--signup-gold-border:#dfc16b}
+.focus-options .focus-choice--bundle{border-color:#e7d6a3;background:#fffcf3}
+.focus-options .focus-choice--bundle:has(input:checked){border-color:#c49b31;background:#fff4d4;box-shadow:0 0 0 1px #e4c36d}
+.focus-choice--bundle input{accent-color:#b58c1f}
+.focus-choice--bundle strong{color:#342a15}
+.signup-review[data-plan="business"],.signup-review[data-plan="business-plus"]{border-color:var(--signup-gold-border);background:linear-gradient(145deg,#fff8e7,#fffdf7)}
+.signup-review[data-plan="business"] .review-label,.signup-review[data-plan="business-plus"] .review-label{color:var(--signup-gold-deep)}
+.signup-review[data-plan="business"] .review-symbol,.signup-review[data-plan="business-plus"] .review-symbol{background:#f8edc7;color:var(--signup-gold-deep)}
+.signup-review[data-plan="business"] .review-change,.signup-review[data-plan="business-plus"] .review-change{border-color:var(--signup-gold-border);color:var(--signup-gold-deep)}
