@@ -80,3 +80,17 @@
 .signup-review[data-plan="business"] .review-label,.signup-review[data-plan="business-plus"] .review-label{color:var(--signup-gold-deep)}
 .signup-review[data-plan="business"] .review-symbol,.signup-review[data-plan="business-plus"] .review-symbol{background:#f8edc7;color:var(--signup-gold-deep)}
 .signup-review[data-plan="business"] .review-change,.signup-review[data-plan="business-plus"] .review-change{border-color:var(--signup-gold-border);color:var(--signup-gold-deep)}
+
+
+/* BandWhip-inspired Google Places address search. Keep feedback beside the input. */
+.address-search{position:relative;isolation:isolate}
+.address-search .address-suggestions{z-index:60;max-height:290px;overflow:auto;padding:4px;box-shadow:0 18px 38px rgba(16,24,40,.18)}
+.address-search .address-suggestions button{padding:13px 14px;min-height:55px;cursor:pointer;border-radius:7px}
+.address-search .address-suggestions button strong{font-size:13px;line-height:1.4}
+.address-search .address-suggestions button small{font-size:11px;line-height:1.5;margin-top:3px}
+.address-search .address-suggestions button:focus-visible{outline:2px solid #ff5b13;outline-offset:-2px}
+.address-search .google-attribution{padding:8px 12px;text-align:right;font-size:10px;color:#667085;border-top:1px solid #edf0f3}
+.places-status{min-height:18px;margin:-9px 0 2px!important;font-size:11px;line-height:1.45}
+.places-status.google-error{color:#b42318}
+.places-status.google-active{color:#247447}
+.places-status.google-loading{color:#667085}

@@ -97,14 +97,14 @@ if(form.password!==form.confirm_password){inform('Passwords do not match.');retu
  let sessionToken=(globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():'voxenlo-address';
  function setOpen(open){suggestions.hidden=!open;address.setAttribute('aria-expanded',String(open))}
  function clearSuggestions(){suggestions.replaceChildren();setOpen(false)}
- const setHint=(message,kind='')=>{hint.textContent=message;hint.classList.toggle('google-error',kind==='error');hint.classList.toggle('google-active',kind==='success')};
+ const setHint=(message,kind='')=>{hint.textContent=message;hint.classList.toggle('google-error',kind==='error');hint.classList.toggle('google-active',kind==='success');hint.classList.toggle('google-loading',kind==='loading')};
  async function chooseAddress(item){
   sequence++;clearTimeout(timer);selectionInProgress=true;setOpen(false);
   address.value=item.mainText||item.text||'';
   setHint('Looking up address details…');
   try{
    const response=await fetch('/api/places/details?placeId='+encodeURIComponent(item.placeId)+'&sessionToken='+encodeURIComponent(sessionToken));
-   if(!response.ok)throw Error('Address details temporarily unavailable.');
+   if(!response.ok){const failure=await response.json().catch(()=>({}));throw Error(failure.error||'Address details temporarily unavailable.');}
    const p=await response.json();
    address.value=p.address||p.formattedAddress||item.mainText;
    signup.elements.city.value=p.city||'';
@@ -113,10 +113,10 @@ if(form.password!==form.confirm_password){inform('Passwords do not match.');retu
    signup.elements.country.value=p.country||'';
    signup.elements.place_id.value=p.placeId||'';
    address.classList.add('address-confirmed');
-   setHint('✓ Address selected from Google Maps. Review the fields below.','success');
+   setHint('✓ Address selected from Google Maps. City, province and postal code filled automatically.','success');
   }catch{
    address.value=item.mainText||item.text||'';
-   setHint('Could not verify the address. Please check the details manually.','error');
+   setHint('Could not verify the address. Enter the city, province and postal code manually.','error');
   }finally{
    selectionInProgress=false;
    sessionToken=(globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():'voxenlo-address';
@@ -142,24 +142,24 @@ if(form.password!==form.confirm_password){inform('Passwords do not match.');retu
  address?.addEventListener('input',()=>{
   if(selectionInProgress)return;
   const query=address.value.trim();sequence++;clearTimeout(timer);clearSuggestions();
-  address.classList.remove('address-confirmed');signup.elements.place_id.value='';
+  address.classList.remove('address-confirmed');if(signup.elements.place_id.value){for(const n of ['city','region','postal_code'])signup.elements[n].value='';}signup.elements.place_id.value='';
   if(!googlePlacesReady){if(query.length>=3)setHint('Google suggestions are not enabled yet; enter your address manually.');return}
-  if(query.length<3){setHint('Type at least 3 characters to search Google Maps.');return}
-  setHint('Searching Google Maps…');
+  if(query.length<3){setHint('Type your street number and street name to search Google Maps.');return}
+  setHint('Searching Google Maps…','loading');
   const requestId=sequence;
   timer=setTimeout(async()=>{
    try{
-    const response=await fetch('/api/places/autocomplete?input='+encodeURIComponent(query)+'&sessionToken='+encodeURIComponent(sessionToken));
-    if(!response.ok)throw Error('Google Places unavailable');
+    const response=await fetch('/api/places/autocomplete?input='+encodeURIComponent(query)+'&country='+encodeURIComponent(signup.elements.country.value||'Canada')+'&sessionToken='+encodeURIComponent(sessionToken),{cache:'no-store'});
+    if(!response.ok){const failure=await response.json().catch(()=>({}));throw Error(failure.error||'Google Places unavailable');}
     const data=await response.json();
     if(requestId!==sequence)return;
     const items=data.suggestions||[];
     renderSuggestions(items);
-    setHint(items.length?'Choose your address from the suggestions.':'No matching address found. You can enter it manually.',items.length?'success':'');
+    setHint(items.length?'Select your address from the Google suggestions.':'No match yet. Type more of the street name, or enter it manually.',items.length?'success':'');
    }catch{
     if(requestId!==sequence)return;
     clearSuggestions();
-    setHint('Address suggestions are unavailable right now. You can enter the address manually.','error');
+    setHint('Google Maps address search is unavailable right now. Check your API key, or enter the address manually.','error');
    }
   },350);
  });

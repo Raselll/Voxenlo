@@ -94,3 +94,25 @@ The sign-up form accepts a ten-digit North American number formatted `514-555-12
 BandWhip/MecaTrex uses **Supabase Auth with Brevo Custom SMTP** for signup-confirmation and password-reset emails. Its separate `BREVO_API_KEY` is used only for other transactional notifications. Voxenlo must use its **own verified sender and SMTP credentials**, not BandWhip's production secrets or customer lists.
 
 See [VOXENLO_EMAIL_BRANDING.md](VOXENLO_EMAIL_BRANDING.md) for the click-by-click setup and the HTML email templates. Changing the web interface alone cannot change the email's From address: you must enable Custom SMTP in the **Voxenlo Supabase project**. Until this is done, email may still arrive from Supabase Auth. No SMTP credentials are stored in this repository.
+
+
+## Enable BandWhip-style Google Places address suggestions for Voxenlo
+
+Voxenlo and MecaTrex use the same Google Places API (New) web-service architecture, but Voxenlo needs a server-side Google API key in its **own private** `.env` file. A Git pull alone will not activate paid Google Cloud APIs.
+
+1. Visit [Google Cloud Console](https://console.cloud.google.com/) and select the Cloud project used for BandWhip, or create a separate one for Voxenlo.
+2. Ensure **Billing** is enabled on the Cloud project.
+3. Open the [Places API (New) library page](https://console.cloud.google.com/apis/library/places-backend.googleapis.com). Click **Enable**, or **Manage** if enabled already.
+4. Open [APIs & Services → Credentials](https://console.cloud.google.com/apis/credentials); create an API key for `Voxenlo Google Places` and restrict it to the **Places API (New)**. For this backend API, avoid HTTP referrer restrictions: the requests originate from Node, not Chrome. For production, apply stable outbound-IP restrictions and set billing alerts and quotas.
+5. In VS Code, edit the ignored, local file `Voxenlo/.env` (NOT `.env.example`) and set:
+   ```dotenv
+   GOOGLE_MAPS_API_KEY=YOUR_PRIVATE_KEY_FROM_GOOGLE_CLOUD
+   ```
+6. Stop your server using `Ctrl+C` and run `npm start`.
+7. Check `http://127.0.0.1:3000/api/auth/config`: `"placesConfigured": true` means Node loaded a nonempty key. It **does not** prove the key works.
+8. Test the real connection by opening `http://127.0.0.1:3000/api/places/autocomplete?input=4837%20Vezina&country=Canada`; Google should return suggestions, or an empty array if the query finds no match. Error codes (such as HTTP 403 from Google) appear in your Node terminal without printing your key.
+9. Open `/signup` → Step 3, type the street number + street name, click a suggestion, and verify street/city/province/postal code/country are populated.
+
+For a quick local test, if your BandWhip `.env.local` already contains a working `GOOGLE_MAPS_API_KEY`, you may copy **only that value** into Voxenlo's `.env` if the API restrictions permit it. Do not copy the whole file or post credentials in chat. A new, separately restricted Voxenlo key is preferable in production.
+
+Google Places is usage-billed, even if the site is running locally. Configure Cloud billing alerts and quotas; keep manual address entry as a fallback.

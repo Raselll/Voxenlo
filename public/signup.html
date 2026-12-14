@@ -23,7 +23,7 @@
 <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
 <label>Phone <input type="tel" id="signup-phone" name="phone" autocomplete="tel-national" inputmode="tel" placeholder="e.g. 514-555-1234" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Enter your phone number in 514-555-1234 format" required></label>
 </section>
-<section class="signup-step" data-step="2" hidden><h2>Tell us about your business.</h2><p class="step-subtitle">Help us personalize your workspace. Google address suggestions are optional.</p>
+<section class="signup-step" data-step="2" hidden><h2>Tell us about your business.</h2><p class="step-subtitle">Find your business address using Google Maps, or enter it manually.</p>
 <label>Business name <input name="business_name" autocomplete="organization" maxlength="120" required></label>
 <label>Industry <select name="industry" required><option value="">Choose an industry</option>
 <option>Restaurant &amp; food</option><option>Retail &amp; e-commerce</option><option>Professional services</option>
@@ -31,15 +31,16 @@
 <option>Home services</option><option>Hospitality</option><option>Other</option></select></label>
 <label>Business address
 <div class="address-search">
-<input name="address" id="business-address" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="address-suggestions" aria-expanded="false" placeholder="Start typing your street address" maxlength="240">
+<input name="address" id="business-address" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="address-suggestions" aria-describedby="places-hint" aria-expanded="false" placeholder="Start typing your street address…" maxlength="240">
 <div id="address-suggestions" class="address-suggestions" role="listbox" aria-label="Suggested business addresses" hidden></div>
 </div></label>
+<p id="places-hint" class="field-hint places-status" role="status" aria-live="polite">Enter a street number and street name to find the address on Google Maps.</p>
 <input type="hidden" name="place_id"><div class="auth-grid"><label>City <input name="city" autocomplete="address-level2" maxlength="100"></label>
 <label>Province / State <input name="region" autocomplete="address-level1" maxlength="100"></label></div>
 <div class="auth-grid"><label>Postal code <input name="postal_code" autocomplete="postal-code" maxlength="30"></label>
 <label>Country <input name="country" autocomplete="country-name" value="Canada" maxlength="80"></label></div>
 <label>Business website (optional) <input type="url" name="website" placeholder="https://yourbusiness.com" maxlength="250"></label>
-<p id="places-hint" class="field-hint" role="status">Type a street address to search Google Maps, or enter it manually.</p>
+
 </section>
 <section class="signup-step" data-step="3" hidden><h2>Secure your account.</h2><p class="step-subtitle">Create a strong password and confirm the Voxenlo solution you selected.</p>
 <label>Password <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><small>At least 8 characters, one capital letter and one special character.</small></label>

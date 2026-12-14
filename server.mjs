@@ -76,7 +76,7 @@ const server=http.createServer(async(req,res)=>{
   }
   if(req.method==='GET'&&pathname.startsWith('/api/places/')){
    if(!allowPlacesRequest(req))return json({error:'Too many address searches'},429);
-   if(pathname==='/api/places/autocomplete')return json(await placesAutocomplete(url.searchParams.get('input'),url.searchParams.get('sessionToken')));
+   if(pathname==='/api/places/autocomplete')return json(await placesAutocomplete(url.searchParams.get('input'),url.searchParams.get('sessionToken'),url.searchParams.get('country')||'Canada'));
    if(pathname==='/api/places/details')return json(await placesDetails(url.searchParams.get('placeId'),url.searchParams.get('sessionToken')));
    return json({error:'Not found'},404);
   }
