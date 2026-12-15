@@ -250,3 +250,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .square-caveat,.square-last-sync{font-size:12px;color:#65717c}
 .workspace-ai-mode{padding:10px 14px;border:1px solid #f3cf9f;border-radius:8px;background:#fff7eb;color:#835619;font-weight:700}
 @media(max-width:650px){.square-onboarding{padding:20px}}
+
+/* Guided technician setup; do not request credentials from business owners */
+.vox-install-callout{display:flex;align-items:flex-start;gap:21px;padding:25px 30px;margin:0 0 24px;border:1px solid #f3c6a2;border-left:5px solid #ff5b13;background:#fff6ef;border-radius:18px}
+.vox-install-callout-icon{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:50%;background:#ff5b13;color:#fff;font-size:32px;font-weight:900}
+.vox-install-callout h2{margin:6px 0 9px;font-size:23px;letter-spacing:-.04em}
+.vox-install-callout p{margin:0 0 9px;color:#47505c;line-height:1.6}
+.vox-install-callout .vox-install-small{font-size:12px;color:#805a43;margin:0}
+.square-tech-details{border-top:1px solid #ece7e3;margin:22px 0 12px;padding-top:19px}
+.square-tech-details summary{cursor:pointer;font-weight:800;color:#ba511d;outline-offset:5px}
+.square-tech-content{padding-top:14px}.square-tech-content p{font-size:13px;color:#5b6670}
+.vox-installer-overlay{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;background:#0c151de0;padding:20px;backdrop-filter:blur(8px)}
+.vox-installer-dialog{position:relative;max-width:520px;width:100%;max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:24px;padding:39px 38px;box-shadow:0 35px 120px #0007;text-align:left}
+.vox-installer-warning{display:grid;place-items:center;width:62px;height:62px;border-radius:18px;color:#ff5b13;background:#fff0e6;font-weight:900;font-size:46px;line-height:1;margin-bottom:24px}
+.vox-installer-dialog h2{font-size:32px;line-height:1.17;letter-spacing:-.05em;margin:9px 0 19px}
+.vox-installer-dialog p{font-size:15px;line-height:1.7;color:#4e5966}
+.vox-installer-dialog .vox-installer-conditions{font-size:12px;background:#f7f6f4;border-radius:10px;padding:12px 14px;margin:16px 0 22px}
+.vox-installer-dismiss{display:block;background:#ff5b13;color:white;padding:14px 19px;border:0;border-radius:11px;font-weight:850;width:100%;font-size:15px}
+.vox-installer-dismiss:focus-visible,.square-tech-details summary:focus-visible{outline:3px solid #171d26;outline-offset:3px}
+body:has(.vox-installer-overlay){overflow:hidden}
+@media(max-width:650px){.vox-install-callout{padding:21px;gap:12px}.vox-install-callout-icon{flex-basis:34px;height:34px;font-size:25px}.vox-installer-dialog{padding:28px 24px}.vox-installer-dialog h2{font-size:28px}}

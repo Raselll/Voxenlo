@@ -36,3 +36,7 @@ FR/EN is remembered. Address instructions are hidden until a live search or erro
 4. Go to **Voice**, type a customer question. Without OpenAI the response is a clearly labeled scripted demonstration; with OpenAI it invokes the text model. Real telephone answering, Square OAuth and customer account onboarding are **not yet available**.
 
 The advanced modules are collapsed by default in the workspace to keep the pilot focused.
+
+## Installation assistance: customer-facing policy
+The marketing website now describes technician-assisted setup and displays the geographic/appointment caveat. Login and signup reassure the customer that they do not need to handle access tokens. The POS workspace opens an accessible warning dialog whenever a user navigates to POS Connection, and hides test credentials behind a technician information disclosure.
+**Important:** technician visits, scheduling, customer-specific Square OAuth, commercial billing, and live telephony are not automatically provisioned by this software. Coverage and travel charges must be confirmed manually. Internal Sandbox diagnostics remain available after configuration.
