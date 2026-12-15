@@ -90,7 +90,8 @@
 .address-search .address-suggestions button small{font-size:11px;line-height:1.5;margin-top:3px}
 .address-search .address-suggestions button:focus-visible{outline:2px solid #ff5b13;outline-offset:-2px}
 .address-search .google-attribution{padding:8px 12px;text-align:right;font-size:10px;color:#667085;border-top:1px solid #edf0f3}
-.places-status{min-height:18px;margin:-9px 0 2px!important;font-size:11px;line-height:1.45}
+.places-status{min-height:0;margin:9px 0 12px!important;font-size:12px;line-height:1.55;position:static;clear:both}
+.places-status[hidden],.places-status:empty{display:none!important}
 .places-status.google-error{color:#b42318}
 .places-status.google-active{color:#247447}
 .places-status.google-loading{color:#667085}

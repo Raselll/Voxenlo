@@ -12,10 +12,7 @@ async function config(){
   const r=await fetch('/api/auth/config');const data=await r.json();
   googlePlacesReady=!!data.placesConfigured;
   const hint=$('#places-hint');
-  if(hint){
-   hint.classList.toggle('google-active',googlePlacesReady);
-   hint.textContent=googlePlacesReady?'Start typing to see suggested addresses from Google Maps. You can still enter an address manually.':'Google address suggestions are not activated yet. You can enter your address manually.';
-  }
+  if(hint){hint.hidden=true;hint.textContent='';}
   if(!data.configured)inform('Account registration is not available yet. Save Supabase settings in a private .env file (not .env.example) in the folder where you run npm start, then restart the server.');
   return data;
  }catch{return {configured:false,placesConfigured:false}}
@@ -97,7 +94,12 @@ if(form.password!==form.confirm_password){inform('Passwords do not match.');retu
  let sessionToken=(globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():'voxenlo-address';
  function setOpen(open){suggestions.hidden=!open;address.setAttribute('aria-expanded',String(open))}
  function clearSuggestions(){suggestions.replaceChildren();setOpen(false)}
- const setHint=(message,kind='')=>{hint.textContent=message;hint.classList.toggle('google-error',kind==='error');hint.classList.toggle('google-active',kind==='success');hint.classList.toggle('google-loading',kind==='loading')};
+ const setHint=(message,kind='')=>{
+  hint.textContent=message;hint.hidden=!message;
+  hint.classList.toggle('google-error',kind==='error');
+  hint.classList.toggle('google-active',kind==='success');
+  hint.classList.toggle('google-loading',kind==='loading');
+ };
  async function chooseAddress(item){
   sequence++;clearTimeout(timer);selectionInProgress=true;setOpen(false);
   address.value=item.mainText||item.text||'';
@@ -143,8 +145,8 @@ if(form.password!==form.confirm_password){inform('Passwords do not match.');retu
   if(selectionInProgress)return;
   const query=address.value.trim();sequence++;clearTimeout(timer);clearSuggestions();
   address.classList.remove('address-confirmed');if(signup.elements.place_id.value){for(const n of ['city','region','postal_code'])signup.elements[n].value='';}signup.elements.place_id.value='';
-  if(!googlePlacesReady){if(query.length>=3)setHint('Google suggestions are not enabled yet; enter your address manually.');return}
-  if(query.length<3){setHint('Type your street number and street name to search Google Maps.');return}
+  if(!googlePlacesReady){setHint('');return}
+  if(query.length<3){setHint('');return}
   setHint('Searching Google Maps…','loading');
   const requestId=sequence;
   timer=setTimeout(async()=>{

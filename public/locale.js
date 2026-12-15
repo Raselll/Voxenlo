@@ -17,11 +17,25 @@
   const otherEntries = entries.slice(workspaceAt).filter(([fr]) => ['Your account','Sign in required','Local developer mode'].includes(fr));
   const enToFr = new Map([...publicEntries, ...legalEntries, ...workspaceEntries.map(([fr,en])=>[en,fr]), ...otherEntries]);
   const frToEn = new Map([...publicEntries.map(([en,fr])=>[fr,en]), ...legalEntries.map(([en,fr])=>[fr,en]), ...workspaceEntries]);
+  const workspaceLabels = [
+    ['ESSENTIELS','ESSENTIALS'],['ANALYSES','ANALYTICS'],['OUTILS AVANCÉS','ADVANCED TOOLS'],
+    ['Afficher les autres outils','Show other tools'],['Masquer les autres outils','Hide other tools'],
+    ['Connexion Square Sandbox','Square Sandbox connection'],['Tester Square','Test Square'],
+    ['Synchroniser les commandes','Sync orders'],['Statut de la connexion','Connection status'],
+    ['Aucune connexion Square de test configurée.','No Square test connection configured.'],
+    ['Square Sandbox est réservé aux données fictives. Aucun vrai paiement.','Square Sandbox uses simulated data only. No real payments.'],
+    ['Résultat du test','Test result'],['Échec du test','Test failed'],
+    ['Import terminé','Import complete'],['Commandes importées','Orders imported'],
+    ['Mode de test scripté : aucune IA connectée.','Scripted test mode: no AI is connected.'],
+    ['Réponse du test','Test response'],['Mode IA connecté','AI connected mode']
+  ];
+  for (const [fr,en] of workspaceLabels){enToFr.set(en,fr);frToEn.set(fr,en)}
   const defaultLang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
   let lang = defaultLang;
   try { const saved = localStorage.getItem(languageKey); if (saved === 'fr' || saved === 'en') lang = saved; } catch {}
   const source = new WeakMap();
   const attrs = new WeakMap();
+  const optionOriginal = new WeakMap();
   const editable = new Set(['placeholder', 'title', 'aria-label']);
   const skip = 'script,style,noscript,svg,[translate="no"],[data-vx-locale],#address-suggestions,.google-attribution';
   let queued = false;
@@ -44,7 +58,8 @@
   }
   function ignored(node) {
     const element = node.nodeType === 1 ? node : node.parentElement;
-    return !element || !!element.closest(skip) || !!element.closest('input,textarea,[contenteditable]');
+    return !element || !!element.closest(skip) ||
+      (node.nodeType === 3 && !!element.closest('input,textarea,[contenteditable]'));
   }
   function updateText(node) {
     if (ignored(node)) return;
@@ -81,7 +96,10 @@
       entry.rendered = next;data.content = entry;
     }
     // Keep submitted industry values stable even when the displayed option is translated.
-    if (element.localName === 'option' && !element.hasAttribute('value')) element.value = element.textContent.trim();
+    if (element.localName === 'option' && !element.hasAttribute('value')) {
+      if (!optionOriginal.has(element)) optionOriginal.set(element, element.textContent.trim());
+      element.value = optionOriginal.get(element);
+    }
   }
   function scan() {
     const root = document.documentElement;
