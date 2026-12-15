@@ -24,7 +24,10 @@ test('auth pages, Google Places routes and per-user isolation exist',()=>{
  assert.match(server,/currentUser\(req,res\)/);
  assert.match(server,/api\/auth\/signup/);
  assert.match(server,/api\/places\/autocomplete/);
- assert.match(server,/Square OAuth per business is not connected/);
+ assert.match(server,/squareSandboxAllowed\(owner\)/);
+ assert.match(server,/SQUARE_TEST_OWNER_EMAIL/);
+ assert.match(server,/process\.env\.SQUARE_ENV==='production'/);
+ assert.match(server,/case '\/api\/square-test'/);
  assert.match(file('../public/login.html'),/Log in to Voxenlo/);
  assert.match(file('../public/signup.html'),/Step 1 of 4/);
  assert.match(file('../public/auth.js'),/sessionToken/);
