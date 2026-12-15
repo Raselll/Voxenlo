@@ -27,7 +27,16 @@
     ['Résultat du test','Test result'],['Échec du test','Test failed'],
     ['Import terminé','Import complete'],['Commandes importées','Orders imported'],
     ['Mode de test scripté : aucune IA connectée.','Scripted test mode: no AI is connected.'],
-    ['Réponse du test','Test response'],['Mode IA connecté','AI connected mode']
+    ['Réponse du test','Test response'],['Mode IA connecté','AI connected mode'],
+    ['Dernier import :','Last import:'],['Aucun','None'],['Prêt à tester','Ready to test'],
+    ['Testez votre commerce fictif Square sans modifier de vrais paiements.','Test your simulated Square merchant without affecting real payments.'],
+    ['Connecter les commandes de test','Connect test orders'],
+    ['Square Sandbox utilise des données fictives. Pour ce test, configurez dans votre fichier privé','Square Sandbox uses simulated data. For this test, configure your private'],
+    ['Redémarrez le serveur après modification. Créez des commandes dans le compte Square Sandbox, puis vérifiez la connexion et importez-les.','Restart the server after editing. Create orders in your Square Sandbox account, then test the connection and import them.'],
+    ['Important : valeurs des commandes, pas des paiements encaissés ni du bénéfice. Pour les vrais clients, un accès OAuth propre à chaque commerce sera nécessaire.','Important: order values are not settled payments or profit. Real clients will need per-merchant OAuth.'],
+    ['Posez une question sur vos commandes enregistrées et sur les ventes importées de Square Sandbox.','Ask a question about your recorded orders and the sales imported from Square Sandbox.'],
+    ['Testez comment Voxenlo répondrait à un client. Aucun appel téléphonique réel n’est encore actif.','See how Voxenlo would answer a customer. No live telephone calling is connected yet.'],
+    ['square error','square error']
   ];
   for (const [fr,en] of workspaceLabels){enToFr.set(en,fr);frToEn.set(fr,en)}
   const defaultLang = document.documentElement.lang === 'fr' ? 'fr' : 'en';

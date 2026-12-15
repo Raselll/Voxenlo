@@ -28,3 +28,11 @@ Create product-specific supplements under Suppléments, then select them in Comm
 
 ## Language and signup address status
 FR/EN is remembered. Address instructions are hidden until a live search or error needs to be shown. Google Places remains optional; manual address entry is supported.
+
+## Validating the first three modules (sandbox pilot)
+1. Set `SQUARE_TEST_OWNER_EMAIL` in `.env` to the email of the **one** Supabase test user (not a customer), `SQUARE_ENV=sandbox`, and `SQUARE_ACCESS_TOKEN` to the **Square Sandbox** test seller token. Never commit `.env`.
+2. Restart `npm start`; open **Connexion POS → Tester Square** to verify a Canadian-dollar test location, then **Synchroniser les commandes**.
+3. Ask **Advisor** « Combien de commandes hier ? » or « Quel produit se vend le mieux ? ». Without OpenAI, responses come from deterministic scripted analytics, **not** a live AI model. With `OPENAI_API_KEY`, textual answers use an AI model and the same computed metrics.
+4. Go to **Voice**, type a customer question. Without OpenAI the response is a clearly labeled scripted demonstration; with OpenAI it invokes the text model. Real telephone answering, Square OAuth and customer account onboarding are **not yet available**.
+
+The advanced modules are collapsed by default in the workspace to keep the pilot focused.
