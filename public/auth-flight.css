@@ -1,0 +1,61 @@
+/* Voxenlo brand transition: homepage/auth links only. No checkout or form interception. */
+.vx-auth-flight{
+  position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;
+  isolation:isolate;overflow:hidden;pointer-events:auto;color:#fff;
+  background:#10171d;animation:vx-flight-veil .22s ease both
+}
+.vx-auth-flight::before{
+  content:"";position:absolute;inset:-35%;pointer-events:none;
+  background:radial-gradient(circle at center,rgba(255,91,19,.16),transparent 37%);
+}
+.vx-flight-content{
+  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:18px;padding:36px 22px;text-align:center;
+}
+.vx-flight-orbit{position:relative;display:grid;place-items:center;width:126px;height:126px}
+.vx-flight-ring{
+  position:absolute;inset:-8px;border:2px solid rgba(255,114,42,.75);border-radius:50%;
+  animation:vx-flight-ring 900ms .1s ease-out both
+}
+.vx-flight-bubble{
+  position:relative;display:grid;place-items:center;width:104px;height:104px;
+  border-radius:35px;background:linear-gradient(145deg,#29333d,#161e27);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 24px 60px rgba(0,0,0,.28),0 0 55px rgba(255,91,19,.14);
+  animation:vx-flight-logo 830ms cubic-bezier(.2,.75,.22,1) both
+}
+.vx-flight-bubble img{display:block;width:79px;height:79px;object-fit:contain}
+.vx-flight-kicker{
+  margin:4px 0 0;font:800 11px/1.2 system-ui,sans-serif;
+  letter-spacing:.24em;text-transform:uppercase;color:#ff8d5a;
+  animation:vx-flight-copy .45s .21s ease both
+}
+.vx-flight-title{
+  margin:0;font:850 clamp(38px,7vw,70px)/1.06 system-ui,sans-serif;
+  letter-spacing:-.065em;color:#fff;animation:vx-flight-copy .48s .3s ease both
+}
+.vx-flight-subtitle{
+  margin:0;font:500 14px/1.4 system-ui,sans-serif;color:#c5cbd1;
+  animation:vx-flight-copy .48s .37s ease both
+}
+.vx-auth-flight.is-revealing{pointer-events:none;animation:vx-flight-out .45s ease both}
+.vx-auth-flight.is-revealing .vx-flight-bubble{animation:vx-flight-burst .45s ease both}
+.vx-auth-flight.is-revealing .vx-flight-ring{animation:vx-flight-ring-out .45s ease both}
+.vx-auth-flight.is-revealing .vx-flight-kicker,
+.vx-auth-flight.is-revealing .vx-flight-title,
+.vx-auth-flight.is-revealing .vx-flight-subtitle{animation:vx-flight-copy-out .32s ease both}
+body.vx-auth-transitioning{overflow:hidden}
+@keyframes vx-flight-veil{from{opacity:0}to{opacity:1}}
+@keyframes vx-flight-logo{
+  0%{opacity:.8;transform:translate(var(--vx-start-x,0px),var(--vx-start-y,0px)) scale(.2)}
+  56%{opacity:1;transform:translate(0,0) scale(1.16)}
+  78%{transform:translate(0,0) scale(.94)}
+  100%{transform:translate(0,0) scale(1)}
+}
+@keyframes vx-flight-ring{0%{opacity:0;transform:scale(.45)}28%{opacity:.9}100%{opacity:0;transform:scale(2.4)}}
+@keyframes vx-flight-copy{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vx-flight-out{from{opacity:1}to{opacity:0}}
+@keyframes vx-flight-burst{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}
+@keyframes vx-flight-ring-out{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(3.5)}}
+@keyframes vx-flight-copy-out{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.vx-auth-flight{display:none!important}body.vx-auth-transitioning{overflow:auto}}
