@@ -50,7 +50,7 @@ const publicFiles={
  '/forgot-password':'forgot-password.html','/reset-password':'reset-password.html',
  '/check-email':'check-email.html','/terms':'terms.html','/privacy':'privacy.html','/auth.css':'auth.css','/auth.js':'auth.js',
  '/landing.css':'landing.css','/landing.js':'landing.js','/auth-flight.css':'auth-flight.css','/auth-flight.js':'auth-flight.js','/app.js':'app.js',
- '/style.css':'style.css','/logo.png':'logo.png','/brand-mark.png':'brand-mark.png','/favicon.svg':'favicon.svg'
+ '/style.css':'style.css','/locale.css':'locale.css','/locale.js':'locale.js','/logo.png':'logo.png','/brand-mark.png':'brand-mark.png','/favicon.svg':'favicon.svg'
 };
 function serve(res,file){const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.svg':'image/svg+xml'};res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(fs.readFileSync(path.join(root,'public',file)))}
 async function ai(input,system){

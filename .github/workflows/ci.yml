@@ -19,3 +19,5 @@ jobs:
       - run: node --check public/app.js
       - run: node --check public/landing.js
       - run: npm test
+
+      - run: node --check public/locale.js

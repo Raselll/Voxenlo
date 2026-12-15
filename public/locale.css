@@ -1,0 +1,39 @@
+/* Language selector shared by marketing, account and workspace. */
+.vx-language-toggle{
+ display:inline-flex;align-items:center;justify-content:center;gap:2px;
+ flex-shrink:0;padding:3px;border:1px solid rgba(255,255,255,.25);
+ border-radius:99px;background:rgba(255,255,255,.07);
+ color:#fff;font:800 11px/1.2 -apple-system,BlinkMacSystemFont,Inter,Arial,sans-serif;
+ letter-spacing:.04em
+}
+.vx-language-toggle button{
+ appearance:none;border:0;background:transparent;color:inherit;cursor:pointer;
+ border-radius:99px;padding:7px 10px;min-width:37px;font:inherit;
+ transition:color .15s,background .15s
+}
+.vx-language-toggle button.is-selected,.vx-language-toggle button[aria-pressed=true]{
+ color:#10171d;background:#fff;box-shadow:0 2px 7px rgba(0,0,0,.1)
+}
+.vx-language-toggle button:hover:not(.is-selected){color:#ff944c}
+.vx-language-toggle button:focus-visible{outline:2px solid #ff7c36;outline-offset:3px}
+.vx-language-mobile{display:none}
+.vx-language-auth{
+ position:fixed;top:20px;right:clamp(15px,4vw,45px);z-index:110;
+ background:#fff;color:#17202b;border:1px solid #e2e6e9;
+ box-shadow:0 6px 24px rgba(0,0,0,.065)
+}
+.vx-language-auth button.is-selected,.vx-language-auth button[aria-pressed=true]{
+ background:#10171d;color:#fff
+}
+.vx-language-workspace{margin-left:auto;background:#fff;color:#17202b;border:1px solid #e3e3df}
+.vx-language-workspace button.is-selected,.vx-language-workspace button[aria-pressed=true]{background:#111922;color:white}
+.nav-header .nav-actions{gap:15px}
+@media(max-width:860px){
+ .vx-language-desktop{display:none}
+ .nav-header .vx-language-mobile{display:inline-flex;margin-left:auto;margin-right:7px}
+}
+@media(max-width:550px){
+ .vx-language-auth{position:absolute;top:9px;right:9px;transform:scale(.85);transform-origin:top right}
+ .vx-language-toggle button{min-width:33px;padding:7px 8px}
+ .workspace-header .vx-language-workspace{margin-left:0}
+}
