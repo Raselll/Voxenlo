@@ -94,3 +94,76 @@
 .places-status.google-error{color:#b42318}
 .places-status.google-active{color:#247447}
 .places-status.google-loading{color:#667085}
+
+/* Signup experience: comfortable spacing, especially on the final security step.
+   Scoped to signup: login, password-reset and the public marketing site are unchanged. */
+.auth-container.auth-wide{max-width:760px}
+.signup-card{padding:45px 52px 48px}
+.signup-card .auth-lede{line-height:1.8;margin-bottom:31px}
+.signup-card .signup-progress{margin:35px 0 39px}
+.signup-card .signup-progress>span{font-size:13px}
+.signup-card .signup-step h2{line-height:1.25}
+.signup-step[data-step="3"] .step-subtitle{
+  font-size:13px;line-height:1.75;max-width:58ch;margin:0 0 34px
+}
+.signup-step[data-step="3"]>label:not(.legal-agreement){
+  margin:0 0 29px;gap:11px;font-size:13px
+}
+.signup-step[data-step="3"]>label:not(.legal-agreement) input[type="password"]{
+  height:56px;padding:0 17px;border-radius:12px
+}
+.signup-step[data-step="3"]>label:not(.legal-agreement) small{
+  font-size:12px;line-height:1.6;margin-top:0
+}
+.signup-step[data-step="3"] .legal-agreement{
+  display:flex!important;align-items:flex-start!important;gap:14px!important;
+  margin:8px 0 35px;padding:18px 20px;
+  border:1px solid #e7eaee;border-radius:14px;background:#f9fafb;
+  font-size:13px!important;line-height:1.8;font-weight:500!important
+}
+.signup-step[data-step="3"] .legal-agreement input[type="checkbox"]{
+  height:19px!important;width:19px!important;flex:0 0 19px;
+  margin:3px 0 0
+}
+.signup-step[data-step="3"] .legal-agreement span{min-width:0}
+.signup-step[data-step="3"] .signup-review{
+  padding:27px 29px;gap:24px;border-radius:19px
+}
+.signup-step[data-step="3"] .signup-review .review-product{gap:19px}
+.signup-step[data-step="3"] .signup-review .review-symbol{
+  width:54px;height:54px
+}
+.signup-step[data-step="3"] .signup-review .review-description{
+  font-size:13px;line-height:1.7;margin-top:8px
+}
+.signup-step[data-step="3"] .signup-review .review-company{
+  padding:16px 17px;min-height:54px
+}
+.signup-step[data-step="3"] .signup-review .review-fineprint{
+  max-width:42ch;line-height:1.75;font-size:12px
+}
+.signup-card .form-actions{
+  gap:14px;margin-top:36px;padding-top:26px
+}
+.signup-card .form-actions .auth-primary,.signup-card .form-actions .auth-back{
+  min-height:55px;border-radius:12px
+}
+.signup-card .auth-switch{margin-top:32px;line-height:1.7}
+@media(max-width:620px){
+  .auth-container.auth-wide{max-width:100%}
+  .signup-card{padding:29px 21px 34px}
+  .signup-card .auth-lede{margin-bottom:27px}
+  .signup-card .signup-progress{margin:28px 0 32px}
+  .signup-step[data-step="3"] .step-subtitle{margin-bottom:27px}
+  .signup-step[data-step="3"]>label:not(.legal-agreement){margin-bottom:25px}
+  .signup-step[data-step="3"] .legal-agreement{
+    padding:16px;gap:12px!important;margin:7px 0 28px;
+    font-size:12px!important
+  }
+  .signup-step[data-step="3"] .signup-review{
+    padding:21px 19px;gap:21px
+  }
+  .signup-step[data-step="3"] .signup-review .review-product{gap:14px}
+  .signup-card .form-actions{margin-top:27px;padding-top:21px;gap:10px}
+  .signup-card .auth-switch{margin-top:26px}
+}
