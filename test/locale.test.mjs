@@ -19,7 +19,8 @@ test('locale is persisted, accessible and text is translated without changing bu
   assert.match(js, /MutationObserver/);
   assert.match(js, /google-attribution/);
   assert.match(js, /languageKey/);
-  assert.match(js, /element.value = element.textContent.trim\(\)/);
+  assert.match(js, /element.value = optionOriginal.get\(element\)/);
+  assert.match(js, /node.nodeType === 3/);
   assert.match(js, /Never miss a call/);
   assert.match(js, /Votre entreprise, en chiffres/);
 });

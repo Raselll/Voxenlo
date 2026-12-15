@@ -4,7 +4,7 @@ export function testReceptionistAnswer(state,question=''){
  const biz=state.business||{};
  const identity=biz.name||'notre entreprise';
  const greeting='[Mode de test scripté — aucune IA ni téléphonie connectée] Bonjour ! Je suis le réceptionniste virtuel de '+identity+'. ';
- if(/\b(horaire|heure|ouvert|ferme|hours?|open|close|tonight)\b/.test(q))
+ if(/\b(horaire|horaires|heure|heures|ouvert\w*|ferme\w*|soir|hours?|open|close|tonight)\b/.test(q))
   return greeting+(biz.hours?'Nos horaires enregistrés sont : '+biz.hours+'.':'Nos horaires ne sont pas encore renseignés. Je peux transmettre votre demande.');
  const match=(state.catalog||[]).find(p=>p.name&&q.includes(String(p.name).toLowerCase()));
  if(match&&/prix|combien|how much|price|cost|coute/.test(q))

@@ -31,7 +31,8 @@ test('Google address suggestion dropdown and keyboard controls are present',()=>
 });
 test('provider status is honest when Google or Supabase configuration is missing',()=>{
  assert.match(js,/googlePlacesReady=!!data\.placesConfigured/);
- assert.match(js,/Google suggestions are not enabled yet/);
+ assert.match(js,/if\(!googlePlacesReady\)\{setHint\(''\);return\}/);
+ assert.match(html,/id="places-hint"[^>]*hidden/);
  assert.match(js,/Account registration is not available yet/);
 });
 
